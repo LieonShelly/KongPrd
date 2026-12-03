@@ -1,0 +1,20 @@
+import type { ComponentType } from 'react'
+
+export type PrototypeMeta = {
+  slug: string
+  title: string
+  summary: string
+  updated: string
+  /** 必须是 `src/prototypes/<slug>/index.tsx` 的默认导出组件。 */
+  load: () => Promise<{ default: ComponentType }>
+}
+
+export const prototypes: PrototypeMeta[] = [
+  {
+    slug: 'demo',
+    title: '示例原型 · 每日 Check-in',
+    summary: '展示原型框架的页面结构、卡片、按钮与状态标签用法，新建原型时可复制此目录。',
+    updated: '2026-12-03',
+    load: () => import('./demo'),
+  },
+]
