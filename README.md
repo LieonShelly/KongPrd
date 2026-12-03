@@ -4,11 +4,13 @@
 
 ## 产品同事怎么用
 
+**第一次使用、或不懂 Git：先读 [`docs/产品经理上手指南.md`](docs/产品经理上手指南.md)，里面有可以直接发给 AI 的配置提示词。**
+
 首次使用：
 
 ```bash
-git clone <仓库地址> KongProduct
-cd KongProduct
+git clone https://github.com/LieonShelly/KongPrd.git KongPrd
+cd KongPrd
 npm install
 npm run dev
 ```
