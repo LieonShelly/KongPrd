@@ -47,7 +47,9 @@ export function PrototypePage() {
       <ErrorBoundary key={meta.slug} title={`原型「${meta.title}」加载失败`}>
         <Suspense fallback={<div className="prototype-loading">正在加载原型…</div>}>
           <div className="prototype-canvas">
-            <LazyPrototype />
+            <div className="prototype-viewport">
+              <LazyPrototype />
+            </div>
           </div>
         </Suspense>
       </ErrorBoundary>

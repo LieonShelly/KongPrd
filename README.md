@@ -31,7 +31,7 @@ git push
 | 内容 | 位置 | 方式 |
 | --- | --- | --- |
 | PRD、调研、会议结论 | `docs/prd/` | 写 Markdown，保存后自动出现在「产品文档」 |
-| 可点击的原型 | `src/prototypes/<slug>/` | React 页面，登记后出现在「原型」 |
+| 可点击的原型 | `src/prototypes/<slug>/` | React 页面，登记后出现在「原型」，按 iPhone 390px 宽预览 |
 | 图片、PDF、旧 HTML 原型 | `docs/prd/` 下与 PRD 同目录 | 作为附件自动列出 |
 | 原型专用图片 | `public/prototypes/<slug>/` | 在原型组件里用 `/prototypes/<slug>/文件名` 引用 |
 

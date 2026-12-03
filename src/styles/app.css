@@ -772,11 +772,24 @@ input {
 }
 
 .prototype-canvas {
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 24px;
+}
+
+/* iOS 原型统一按 iPhone 逻辑宽度预览，避免产品同事产出桌面布局。 */
+.prototype-viewport {
+  width: 390px;
+  max-width: 100%;
+  height: 780px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 44px 18px calc(34px + env(safe-area-inset-bottom));
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: inset 0 0 0 6px var(--surface-2), var(--shadow);
+  scrollbar-width: thin;
 }
 
 .prototype-loading {
@@ -853,7 +866,8 @@ input {
 }
 
 .proto-button {
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 11px 18px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-size: 13.5px;
@@ -942,9 +956,17 @@ input {
     flex-direction: column;
   }
 
-  .markdown,
-  .prototype-canvas {
+  .markdown {
     padding: 22px 18px;
+  }
+
+  .prototype-canvas {
+    padding: 12px;
+  }
+
+  .prototype-viewport {
+    height: 70vh;
+    padding: 36px 14px calc(28px + env(safe-area-inset-bottom));
   }
 
   .app-footer__inner {
