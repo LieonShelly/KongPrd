@@ -28,3 +28,9 @@ cp KongServer/app/src/main/resources/persona/*.txt KongProduct/docs/persona/
 
 - 这些文件是喂给模型的 system prompt 原文，包含产品语气、边界与输出格式约束；讨论文案改动请标注对应文件与行号。
 - 评估脚本与报告在 KongServer（`scripts/evaluate_persona.py`、`scripts/persona-eval-report.md`），不属于本副本范围。
+
+## nylos 产品评审与训练材料
+
+- [聊聊自己 Persona 规则修订稿](聊聊自己Persona规则修订稿.md) 收录产品确认的中文表达与多轮示例。
+- [聊聊自己候选提示词](candidates/聊聊自己_候选01.txt) 用于沙盒对照，当前待实测。
+- [长期记忆与个人成长观察 PRD](../prd/nylos长期记忆与个人成长观察.md) 定义跨会话观察、用户确认和成长报告的数据来源。
