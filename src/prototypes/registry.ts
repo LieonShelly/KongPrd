@@ -17,4 +17,11 @@ export const prototypes: PrototypeMeta[] = [
     updated: '2026-12-03',
     load: () => import('./demo'),
   },
+  {
+    slug: 'nylos-breath-circular',
+    title: 'Nylös · 圆形呼吸光晕',
+    summary: '光球按吸 3 秒、停 1 秒、呼 4 秒的节奏扩张收缩，验证纯动画界面的呼吸引导与渲染降级。',
+    updated: '2026-12-06',
+    load: () => import('./nylos-breath-circular'),
+  },
 ]
