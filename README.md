@@ -39,6 +39,14 @@ git push
 
 文档模板见 `docs/PRD模板.md`，原型模板见 `src/prototypes/_template/`，完整规则见 `AGENTS.md`。
 
+## 光球呼吸
+
+| 版本 | 用途与变更 |
+| --- | --- |
+| [V1.1 正式开发规范](docs/prd/glow-breath/nylos-breath-motion-development-spec-v1.1.md) | 2026-12-08 更新，替代 V1.0。明确吐气末段的回吸曲线、光晕与中心光点融合、感知同步及真机验收要求。 |
+| [V14 最终动效参考](docs/prd/glow-breath/nylos-breath-motion-reference-v14.html) | 蓝色模式的动效与奖励转场参考，替代 V12、V13，并精修吐气末段。 |
+| [V1.0 开发规范存档](docs/archives/glow-breath/nylos-breath-motion-development-spec-v1.0.md) | 历史版本，供回溯。 |
+
 ## 让 AI 帮你做
 
 把仓库路径告诉 AI，并说明要做什么，例如：
