@@ -1,0 +1,11 @@
+
+body.body-record :is(#record-editor,#modal){background:#181818!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body.body-record #modal{--sheet-muted:#c8c8c8}
+body.body-record #modal .entry,body.body-record #modal #close,
+body.body-record #record-editor :is(input,textarea){
+  background:#272727!important;color:#f2f2f2!important;border:0!important;box-shadow:none!important
+}
+body.body-record #record-editor :is(.eyebrow,.status,.hint){color:#c8c8c8!important}
+body.body-record #record-editor .chip.active,body.body-record #modal #save{
+  background:#e4e4e4!important;color:#181818!important;border:0!important;box-shadow:none!important
+}

@@ -1,0 +1,7 @@
+
+body.legacy-flow .tool-list button.tool:is([data-act="orb"],[data-act="bodyIntro"],[data-act="sound"]){
+ --glass-fill:#a9c6bc;background:linear-gradient(150deg,#96bcb7,#bdd3c0)!important;
+ position:relative;padding-right:66px!important;color:#21383e!important;
+}
+body.legacy-flow .tool-list button.tool:is([data-act="orb"],[data-act="bodyIntro"],[data-act="sound"]) :is(b,small){color:#21383e!important}
+.calm-icon{position:absolute;right:21px;top:50%;transform:translateY(-50%);width:27px;height:27px;pointer-events:none}

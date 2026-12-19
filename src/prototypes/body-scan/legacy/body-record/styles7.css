@@ -1,0 +1,23 @@
+
+body.body-record {
+  --scan-teal: #7ebbb4;
+  --scan-light: #bdd3c0;
+  --scan-surface: linear-gradient(152deg,#24494a 0%,#1b373a 54%,#14292e 100%);
+}
+body.body-record :is(#record-editor,#modal) {
+  background: var(--scan-surface) !important;
+  border-color: #7ebbb46b;
+}
+body.body-record #modal {--sheet-muted:#d3e6e1}
+body.body-record #modal .entry,
+body.body-record #modal #close,
+body.body-record #record-editor :is(input,textarea) {
+  background: #102e32 !important;
+  border-color: #7ebbb449;
+}
+body.body-record #record-editor :is(.eyebrow,.status,.hint) {color:#c4dcd7 !important}
+body.body-record #record-editor .chip.active,
+body.body-record #modal #save {
+  background: var(--scan-light) !important;
+  color: #21383e !important;
+}

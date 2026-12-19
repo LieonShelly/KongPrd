@@ -1,0 +1,20 @@
+
+.ui-sign{display:inline-block;width:20px;height:20px;vertical-align:-.27em;flex:none}
+.ui-sign-external,.ui-sign-down{width:17px;height:17px}
+:where(.back,.utility-back,#bridge-back,#record-back,#top button) .ui-sign{width:21px;height:21px}
+body.chat .chat-head>.back::before,body.preferences .top>.back::before,.profile .back::before{display:none!important}
+body.chat .send>.ui-sign{display:block;margin:auto;width:22px;height:22px}
+button .ui-sign{opacity:.95}
+
+body.chat .search .search-glyph{width:20px;height:20px;flex:none;color:#e8eaec}
+body.chat #chat .composer :is(.voice-trigger,.send){width:44px;height:44px;flex:0 0 44px;border-radius:50%}
+body.chat #chat .voice-trigger{border:0;background:#1b1c20;color:#e4e4e9;box-shadow:none}
+body.chat #chat .voice-trigger:is(:active,[aria-pressed="true"]),body.chat #chat .voice-trigger[data-complete]{background:#2b2c32}
+body.chat #chat .voice-panel{
+  background:var(--chat-input-hint,#c8bdff);color:#161722;--voice-light:#252638;
+  border:0;box-shadow:none;
+}
+body.chat #chat .voice-orb{background:#12131e15;color:#202132}
+body.chat #chat .voice-note{color:#35364a}
+body.chat #chat .voice-overlay[data-state="cancel"] .voice-panel{--voice-light:#252638}
+body.chat #chat .voice-overlay[data-state="cancel"] .voice-hint{font-weight:600}

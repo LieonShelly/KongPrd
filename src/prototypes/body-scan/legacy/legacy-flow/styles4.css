@@ -1,0 +1,7 @@
+
+.body-map{width:200px;height:400px;max-width:100%;margin:16px auto;isolation:isolate;background:none;position:relative;touch-action:pan-y}
+.body-figure{position:absolute;inset:0;background-image:url("/prototypes/body-scan/images/body-front.png");background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:screen;opacity:.68;filter:drop-shadow(0 0 5px #a9d1e326);pointer-events:none}
+.body-switch{display:flex;justify-content:center;gap:8px;margin:8px auto}.body-switch button{min-height:44px;min-width:78px;border:1px solid #ffffff28;border-radius:99px;background:transparent;color:#aaa9a5;font:inherit;font-size:13px}.body-switch button[aria-pressed="true"]{background:#d8cebd;color:#272722}
+.point{position:absolute;width:44px;height:44px;padding:0;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;box-shadow:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.point::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:#e99591;box-shadow:0 0 5px #f4aaa588;transition:background .08s,box-shadow .08s}
+.point.active{background:transparent;box-shadow:none}.point.active::after{width:7px;height:7px;background:#fff4df;box-shadow:0 0 7px #fff9,0 0 0 3px #ed99902b}.point:focus-visible{outline:1px solid #d8cebd;outline-offset:-5px}

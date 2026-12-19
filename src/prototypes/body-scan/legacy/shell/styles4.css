@@ -1,0 +1,6 @@
+
+#portable-review-open{background:none;border:0;cursor:pointer}
+#portable-review{width:min(90vw,420px);max-height:80dvh;background:#171717;color:#eee;border:1px solid #444;border-radius:18px;padding:20px}
+#portable-review h2{margin:0 0 12px}
+#portable-review>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#portable-review button{min-height:44px;background:#292929;color:#eee;border:1px solid #444;border-radius:9px}

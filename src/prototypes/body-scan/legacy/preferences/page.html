@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101317"><title>nylös对我的理解 · 技术更新 V02</title>
+<style>@@part:styles.css@@</style><style>@@shared:styles2.css@@</style><style>@@shared:styles3.css@@</style><style>@@shared:styles4.css@@</style><script>@@shared:haptics.js@@</script><script>@@shared:bridge.js@@</script><script>document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("preferences"));</script><script type="application/json" id="flow-contract">{
+  "version": "V02",
+  "date": "2026-10-28",
+  "entry": "me > understanding",
+  "title": "nylös对我的理解",
+  "subtitle": "调整适合（用户昵称）的交流方式，看见自己在不同情境下的行为模式与变化。",
+  "pages": [
+    "overview",
+    "preference_sheet",
+    "pattern_list",
+    "pattern_detail",
+    "edit_sheet"
+  ],
+  "demoOnly": true,
+  "storage": "localStorage:nylos-glow-full-nylos-preference-demo-v1",
+  "productionRules": {
+    "confirmedPatternsOnlyForPersonalization": true,
+    "goalRequiredForReminder": true,
+    "reminderDefault": false,
+    "explicitCurrentRequestOverridesPreferences": true,
+    "realSourceRequired": true
+  }
+}</script><style>@@shared:styles5.css@@</style><style>.nav{display:none!important}.page{padding-bottom:30px}.note{color:#aaa9a5}</style></head><body><main class="app"><div class="page"><header class="top"><button class="back" id="back" aria-label="返回"><svg class="ui-sign ui-sign-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="brand">NYLOS</span><span style="width:40px"></span></header><div id="content"></div></div><nav class="nav" aria-label="主导航"><button data-nav="home"><span>⌂</span>首页</button><button data-nav="companion"><span>∞</span>我的陪伴</button><button class="active" data-nav="me"><span>○</span>我的</button></nav></main>
+<dialog id="settings" aria-labelledby="settings-title"><div class="handle"></div><div class="sheet-head"><h2 id="settings-title">你希望我怎样回应？</h2><button class="close" aria-label="关闭">×</button></div><div id="groups"></div><div class="preview"><small>一句回应示例 · 不调用真实 AI</small><span id="sample"></span></div><p class="subtle">随时可以改，也会根据你当下的需要调整。</p><button class="primary" id="save">保存偏好</button></dialog>
+<dialog id="edit" aria-labelledby="edit-title"><div class="handle"></div><div class="sheet-head"><h2 id="edit-title">按你的理解修改</h2><button class="close" aria-label="关闭">×</button></div><textarea id="edit-input" aria-label="修改模式或目标"></textarea><button class="primary" id="edit-save">保存</button></dialog><div id="toast" class="toast" role="status" hidden></div>
+<script>@@part:interaction.js@@</script><script>document.querySelector('#back').onclick=()=>{if(view!=='overview')overview();else NylosBridge.route('manual')};</script></body></html>
+
+
+<script>@@part:interaction4.js@@</script>
+<style>@@shared:styles6.css@@</style>

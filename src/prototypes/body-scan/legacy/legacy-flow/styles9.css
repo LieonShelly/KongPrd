@@ -1,0 +1,5 @@
+
+.home .home-list button i{flex:0 0 30px;width:30px;height:36px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible;filter:drop-shadow(0 0 3px #e0e8ed20);font-size:0}
+.home .home-list button i::before{content:"";position:absolute;inset:0;width:26px;height:34px;left:2px;top:1px;border:0!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2026%2034%22%3E%3Cpath%20d%3D%22M3%202H6V5H9V8H12V11H15V14H18V17H21V20H14V23H16V27H18V31H12V28H10V24H8V21H6V24H3Z%22%20fill%3D%22%230b0e12%22%20fill-opacity%3D%22.35%22%20stroke%3D%22%23e5e7e2%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22miter%22/%3E%3C/svg%3E") center/contain no-repeat;transform:none}
+.home .home-list button i::after{content:none!important;display:none!important}
+.home .home-list button:hover i{filter:drop-shadow(0 0 4px #edf4ff48)}

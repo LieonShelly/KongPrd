@@ -1,0 +1,11 @@
+
+body.body-record #mark-guide{width:min(310px,calc(100% - 44px));text-align:center;background:#181818!important;box-shadow:none!important;padding:23px!important}
+body.body-record #mark-guide p{margin:0 0 16px;color:#f2f2f2!important}
+body.body-record #mark-guide-next{min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:#e4e4e4;color:#181818}
+body.body-record #flip-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:11px;opacity:.68;min-height:44px}
+body.body-record .has-focus #flip-body{visibility:hidden}
+body.body-record .body-tap-cue{position:absolute;left:50%;top:42%;width:9px;height:9px;border-radius:50%;background:#fff;pointer-events:none;animation:nylos-locate 1.6s ease-in-out infinite}
+body.body-record .body:has(.pin) .body-tap-cue,body.body-record .has-focus .body-tap-cue{display:none}
+body.body-record #hit{touch-action:none}
+@keyframes nylos-locate{50%{opacity:.25;box-shadow:0 0 0 6px #ffffff30}}
+@media(prefers-reduced-motion:reduce){body.body-record .body-tap-cue{animation:none}}

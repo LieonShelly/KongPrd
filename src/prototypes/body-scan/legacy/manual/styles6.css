@@ -1,0 +1,11 @@
+
+.practice-day{margin:25px 0}.practice-day h2{font-size:14px;color:#bcc9c7;margin:0 0 9px}
+.practice-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;margin:5px 0;padding:8px 14px;text-align:left;border:0;border-radius:13px;background:#18191b;color:#f2f2f2}
+.practice-row small{color:#b9c4c4;white-space:nowrap}
+.practice-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.practice-scores>div{background:#191c1c;border-radius:14px;padding:13px}.practice-scores dd{margin:4px 0;color:#bdd3c0}
+.practice-mark{text-align:center;margin:20px 0}.practice-mark p,.practice-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.practice-crop{position:relative;overflow:hidden;height:124px;margin:0;border:0;isolation:isolate}
+.practice-crop img{position:absolute;left:50%;top:50%;width:min(65%,240px);max-width:none;transform:translate(calc(0% - var(--crop-x)),calc(0% - var(--crop-y)));mix-blend-mode:screen}
+.practice-crop i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:9px;height:9px;border-radius:50%;background:white}
+.practice-back{min-height:44px}

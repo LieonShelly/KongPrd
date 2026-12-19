@@ -11,6 +11,13 @@ export type PrototypeMeta = {
 
 export const prototypes: PrototypeMeta[] = [
   {
+    slug: "body-scan",
+    title: "NYLÖS · 正念身体扫描",
+    summary: "草稿 · 本轮仅评审 Flow，重点看引导、跳过、记录、完成和返回路径。UI 与字幕暂不验收。",
+    updated: "2026-12-20",
+    load: () => import("./body-scan"),
+  },
+  {
     slug: 'demo',
     title: '示例原型 · 每日 Check-in',
     summary: '展示原型框架的页面结构、卡片、按钮与状态标签用法，新建原型时可复制此目录。',

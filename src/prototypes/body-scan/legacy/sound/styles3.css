@@ -1,0 +1,9 @@
+
+.ui-sign{display:inline-block;width:20px;height:20px;vertical-align:-.27em;flex:none}
+.ui-sign-external,.ui-sign-down{width:17px;height:17px}
+:where(.back,.utility-back,#bridge-back,#record-back,#top button) .ui-sign{width:21px;height:21px}
+body.chat .chat-head>.back::before,body.preferences .top>.back::before,.profile .back::before{display:none!important}
+body.chat .send>.ui-sign{display:block;margin:auto;width:22px;height:22px}
+button .ui-sign{opacity:.95}
+
+.radio .back svg,.radio #previous svg,.radio #next svg{width:21px;height:21px;stroke-width:2}
