@@ -1,0 +1,17 @@
+:root {
+  --nylos-deep-color: #131316;
+  --nylos-deep-opacity: 52%;
+  --nylos-record-white-color: #ffffff;
+  --nylos-record-white-opacity: 80%;
+  --nylos-white-color: #ffffff;
+  --nylos-white-opacity: 90%;
+  --nylos-charcoal-color: #20262b;
+  --nylos-charcoal-opacity: 35%;
+  --nylos-dialog-option-color: #ffffff;
+  --nylos-dialog-option-opacity: 74%;
+  --nylos-dialog-option: color-mix(in srgb, var(--nylos-dialog-option-color) var(--nylos-dialog-option-opacity), transparent);
+  --nylos-deep: color-mix(in srgb, var(--nylos-deep-color) var(--nylos-deep-opacity), transparent);
+  --nylos-record-white: color-mix(in srgb, var(--nylos-record-white-color) var(--nylos-record-white-opacity), transparent);
+  --nylos-white: color-mix(in srgb, var(--nylos-white-color) var(--nylos-white-opacity), transparent);
+  --nylos-charcoal: color-mix(in srgb, var(--nylos-charcoal-color) var(--nylos-charcoal-opacity), transparent);
+}

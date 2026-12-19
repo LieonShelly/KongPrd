@@ -1,0 +1,4 @@
+
+.home .home-list button i{transform:rotate(65deg);transform-origin:center;filter:drop-shadow(0 0 1px #e0e8ed16);opacity:.78;transition:filter .22s ease,opacity .22s ease}
+.home .home-list button:hover i,.home .home-list button:focus-visible i,.home .home-list button:active i{opacity:1;filter:brightness(1.5) drop-shadow(0 0 3px #f4f7ffcc) drop-shadow(0 0 9px #d9e5ff90) drop-shadow(0 0 17px #c4d6ff50)}
+@media(prefers-reduced-motion:reduce){.home .home-list button i{transition:none}}

@@ -1,0 +1,187 @@
+<!-- Adapted from dashersw/liquid-glass-js, container.js @ 78cb6cc.
+MIT License
+
+Copyright (c) 2025 Armagan Amcalar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030405">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="nylös">
+<title>NYLÖS · 弧形卡片工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Ma+Shan+Zheng&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;family=Noto+Serif+SC:wght@400;500;600;700;800&amp;family=ZCOOL+XiaoWei&amp;display=swap">
+<style id="portable-fonts">@@shared:styles6.css@@</style><style>@@part:styles2.css@@</style><script>@@part:assets.js@@</script><style>@@part:styles3.css@@</style>
+<script>@@part:audio.js@@</script>
+<main class="stage" aria-label="NYLÖS 登录到首页演示"><canvas class="sky" aria-hidden="true"></canvas>
+<section class="screen login" data-screen="login" aria-label="nylös · 生于虚无，爱越自我">
+  <video id="designer-intro" src="/prototypes/shared/videos/intro.mp4" muted playsinline preload="metadata" hidden aria-hidden="true"></video>
+  <img id="intro-original-still" src="/prototypes/shared/images/intro-still.png" alt="" aria-hidden="true">
+  <audio id="intro-score" src="/prototypes/shared/audio/background/intro.m4a" preload="auto"></audio>
+  <button type="button" class="intro-start" id="intro-start" hidden>开始体验</button>
+  <div class="login-brand">
+    <h1 class="login-wordmark" lang="en">nylös</h1>
+    <p class="login-motto">生于虚无，爱越自我。</p>
+  </div>
+  <button class="silver apple" id="apple">通过 Apple 登录</button>
+</section>
+<form class="screen profile" data-screen="profile"><button type="button" class="back" data-back="login" aria-label="返回"><svg class="ui-sign ui-sign-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="big-avatar" id="profile-avatar"><span class="glass-avatar lilac"><i class="head"></i><i class="shoulders"></i></span></div><h1>你想被怎么称呼呢</h1><p class="quiet">选一束属于你的光</p><div class="choices"><button type="button" class="choice" data-color="warm" aria-label="暖橙头像" aria-pressed="false"><span class="glass-avatar warm"><i class="head"></i><i class="shoulders"></i></span></button><button type="button" class="choice" data-color="pearl" aria-label="苔绿头像" aria-pressed="false"><span class="glass-avatar pearl"><i class="head"></i><i class="shoulders"></i></span></button><button type="button" class="choice" data-color="blue" aria-label="湖青头像" aria-pressed="false"><span class="glass-avatar blue"><i class="head"></i><i class="shoulders"></i></span></button><button type="button" class="choice" data-color="lilac" aria-label="雾银头像" aria-pressed="true"><span class="glass-avatar lilac"><i class="head"></i><i class="shoulders"></i></span></button></div><label for="nickname">你的昵称</label><input id="nickname" maxlength="16" autocomplete="nickname" placeholder="输入昵称" required><button class="silver" type="submit">继续</button></form>
+<section class="screen daily-checkin" data-screen="checkin" aria-labelledby="daily-checkin-title">
+  <form id="daily-checkin-form">
+    <h1 id="daily-checkin-title">现在你感觉怎么样？</h1>
+    <div class="daily-field" data-score="energy">
+      <label class="scale-label" for="daily-energy">能量指数 <output for="daily-energy"><span>5</span> <small>/ 10</small></output></label>
+      <input class="score-range" id="daily-energy" name="energy" type="range" min="0" max="10" step="1" value="5">
+      <div class="daily-scale"><span>能量很低</span><span>能量充足</span></div>
+    </div>
+    <div class="daily-field" data-score="mood">
+      <label class="scale-label" for="daily-mood">心情指数 <output for="daily-mood"><span>5</span> <small>/ 10</small></output></label>
+      <input class="score-range" id="daily-mood" name="mood" type="range" min="0" max="10" step="1" value="5">
+      <div class="daily-scale"><span>很低落</span><span>很好</span></div>
+    </div>
+    <button type="submit">记录并继续</button>
+    <p id="daily-checkin-status" role="status" hidden></p>
+  </form>
+</section>
+<section class="screen daily-checkin" data-screen="checkout" aria-labelledby="exit-checkin-title">
+  <form id="exit-checkin-form">
+    <h1 id="exit-checkin-title">离开前，感受一下此刻</h1>
+    <div class="daily-field" data-score="energy">
+      <label class="scale-label" for="exit-energy">能量指数 <output for="exit-energy"><span>5</span> <small>/ 10</small></output></label>
+      <input class="score-range" id="exit-energy" name="energy" type="range" min="0" max="10" step="1" value="5">
+      <div class="daily-scale"><span>能量很低</span><span>能量充足</span></div>
+    </div>
+    <div class="daily-field" data-score="mood">
+      <label class="scale-label" for="exit-mood">心情指数 <output for="exit-mood"><span>5</span> <small>/ 10</small></output></label>
+      <input class="score-range" id="exit-mood" name="mood" type="range" min="0" max="10" step="1" value="5">
+      <div class="daily-scale"><span>很低落</span><span>很好</span></div>
+    </div>
+    <div class="rating-actions"><button type="submit">保存并结束</button><button type="button" id="exit-skip">跳过</button></div>
+    <p id="exit-checkin-status" role="status" hidden></p>
+  </form>
+</section>
+<section class="screen opening" data-screen="opening"><h2 aria-label="此刻，你需要什么呢？"><span class="line" aria-hidden="true"></span></h2><button class="skip silver" id="skip" hidden>点击进入</button></section>
+<section class="screen home" data-screen="home">
+  <div class="home-light" data-designer-card="talk" aria-hidden="true"></div>
+  <div class="home-light" data-designer-card="calm" aria-hidden="true"></div>
+  <div class="home-light" data-designer-card="task" aria-hidden="true"></div>
+  <header><h1 class="greeting"></h1><h2 class="home-prompt">此刻，你需要什么呢？</h2><button class="account" aria-label="我的"><span class="glass-avatar lilac"><i class="head"></i><i class="shoulders"></i></span></button></header><div class="entries entry-arc" role="group" aria-label="选择入口">
+    <button class="sample" type="button" aria-pressed="false" data-designer-card="talk">
+      <canvas class="lens" aria-hidden="true"></canvas><span class="entry-subtitle">探索教练</span><span class="entry-title">聊聊自己</span><span class="entry-description">把困扰说出口，找到没看见的那部分自己</span>
+      <img class="entry-image" src="/prototypes/shared/images/entry-talk.png" alt="" draggable="false"><span class="entry-cta">进入对话</span>
+    </button>
+    <button class="sample" type="button" aria-pressed="false" data-designer-card="calm">
+      <canvas class="lens" aria-hidden="true"></canvas><span class="entry-subtitle">放松空间</span><span class="entry-title">即时舒缓</span><span class="entry-description">跟着光球呼吸、觉察身体，在自然声中放空一会</span>
+      <img class="entry-image" src="/prototypes/shared/images/entry-calm.png" alt="" draggable="false"><span class="entry-cta">进入此刻</span>
+    </button>
+    <button class="sample" type="button" aria-pressed="false" data-designer-card="task">
+      <canvas class="lens" aria-hidden="true"></canvas><span class="entry-subtitle">行动教练</span><span class="entry-title">推进事件</span><span class="entry-description">梳理眼前的卡点，找到可以迈出的下一步</span>
+      <img class="entry-image" src="/prototypes/shared/images/entry-task.png" alt="" draggable="false"><span class="entry-cta">进入对话</span>
+    </button>
+  </div><p class="toast" role="status"></p></section><section class="screen utility" data-screen="utility" id="utility"><header><button class="utility-back" type="button" aria-label="返回"><svg class="ui-sign ui-sign-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1></h1><span></span></header><div class="utility-content"></div><dialog><h2></h2><p></p><form method="dialog"><button>取消</button><button type="button" data-confirm></button></form></dialog></section><section class="screen feature" data-screen="feature"><div id="feature-host"></div></section><nav class="bottom-nav app-nav" aria-label="主菜单"><button type="button" data-nav="此刻" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 7v5l3 2"/></svg><span>此刻</span></button><button type="button" data-nav="我的对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 2v-9a9 9 0 0 1 18-1Z"/><path d="M7 10h9M7 14h6"/></svg><span>对话记录</span></button><button type="button" data-nav="我的手册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 1Z"/></svg><span>我的手册</span></button><button type="button" data-nav="工具包"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5h6v2M4 12h16"/></svg><span>工具包</span></button></nav></main><aside id="film-workbench" aria-label="入口卡片工作台">
+  <h2>入口卡片工作台</h2>
+  <div class="wb-edit-actions">
+    <button type="button" id="wb-full-demo">用当前设置打开全功能演示</button>
+    <button type="button" id="wb-preview">用当前设置打开单页演示</button>
+    <button type="button" id="wb-edit" aria-pressed="false">在卡片上编辑</button>
+    <button type="button" id="wb-type-line" disabled>改选中文字</button>
+    <button type="button" id="wb-center" disabled>选中文字块居中</button>
+    <button type="button" id="wb-reset-group" disabled>重置整组位置</button>
+  </div>
+  <p id="wb-edit-tip" class="wb-edit-tip" hidden>直接拖动文字框来移动。双击改字，右下角手柄调整字号。</p>
+
+  <fieldset><legend>首页背景</legend>
+    <label>星空底色 <input id="wb-background" type="color" value="#050607"></label>
+    <label>自动滚动 <input id="wb-autoplay" type="checkbox" checked></label>
+  </fieldset>
+  <fieldset><legend>单张卡片</legend>
+    <label>选择入口 <select id="wb-card"><option value="0">聊聊自己</option><option value="1">先缓一缓</option><option value="2">推进事件</option></select></label>
+    <label>卡片底色 <input type="color" data-film="base"></label>
+    <label>过渡颜色 <input type="color" data-film="bridge"></label>
+    <label>柔光颜色 <input type="color" data-film="mid"></label>
+    <label>高光颜色 <input type="color" data-film="light"></label>
+    <div class="wb-row">
+      <label>卡宽 % <input type="number" data-film="width" min="48" max="56" step="1"></label>
+      <label>卡高 px <input type="number" data-film="height" min="195" max="250" step="1"></label>
+      <label>颗粒 % <input type="number" data-film="grain" min="0" max="70" step="1"></label>
+      <label>弥散 % <input type="number" data-film="spread" min="35" max="100" step="1"></label>
+    </div>
+    <label class="wb-apply-all">
+      <select id="wb-apply-field" aria-label="应用到全部的参数">
+        <option value="height">卡高</option>
+        <option value="width">卡宽</option>
+        <option value="grain">胶片颗粒</option>
+        <option value="spread">色彩弥散</option>
+        <option value="group-position">整组文字位置</option>
+      </select>
+      <button type="button" id="wb-apply-all">应用到全部</button>
+    </label>
+    <div class="wb-actions">
+      <button type="button" id="wb-save-card">保存当前卡</button>
+      <button type="button" id="wb-restore-card">恢复当前卡已保存设置</button>
+      <button type="button" id="wb-default-card">重置当前卡</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>逐行排版</legend>
+    <label>调整文字 <select id="wb-line"><option value="0">主标题</option><option value="1">第二行</option><option value="2">解释文字</option></select></label>
+    <textarea id="wb-text" rows="3" aria-label="文字内容"></textarea>
+    <label>字体 <select id="wb-font" class="wb-font">
+      <option value="original">原版 · 台北黑体</option>
+      <option value="noto-sans">Noto Sans SC · 思源黑体</option>
+      <option value="noto-serif">Noto Serif SC · 思源宋体</option>
+      <option value="xiaowei">ZCOOL XiaoWei · 站酷小薇</option>
+      <option value="mashan">Ma Shan Zheng · 马善政毛笔</option>
+      <option value="inter">Inter · 拉丁字形</option>
+    </select></label>
+    <div class="wb-row">
+      <label>颜色 <input id="wb-color" type="color"></label>
+      <label>字号 <input id="wb-size" type="number" min="10" max="32" step="1"></label>
+      <label>字重 <select id="wb-weight"><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option></select></label>
+      <label>字距 <input id="wb-spacing" type="number" min="-1" max="6" step=".1"></label>
+      <label>行高 <input id="wb-leading" type="number" min="1" max="2.5" step=".05"></label>
+      <label>对齐 <select id="wb-align"><option value="left">左</option><option value="center">中</option><option value="right">右</option></select></label>
+    </div>
+  </fieldset>
+  <div class="wb-actions"><button type="button" id="wb-copy">复制样式 JSON</button><button type="button" id="wb-reset">全部重置为默认</button></div>
+  <output id="wb-status" aria-live="polite"></output>
+</aside>
+<button class="replay">重新体验</button>
+<div class="controls"><label>当前调整<select id="target-frame"><option value="0">聊聊自己</option><option value="1">先缓一缓</option><option value="2">帮我应对一件事</option></select></label><fieldset><legend>弧边的四个颜色 · 雾紫 / 银白 / 钢蓝</legend><div class="swatches"><label>节点 1<input type="color" id="color-0" value="#F06E45"></label><label>节点 2<input type="color" id="color-1" value="#F0B252"></label><label>节点 3<input type="color" id="color-2" value="#A3B56E"></label><label>节点 4<input type="color" id="color-3" value="#4FA39C"></label><label>节点 5<input type="color" id="color-4" value="#387ABA"></label><label>节点 6<input type="color" id="color-5" value="#5C66AB"></label></div></fieldset><label>色彩饱和度<input id="saturation" type="range" min="0" max="150" value="115"><output id="saturation-value">115</output></label><label>向内弥散<input id="diffusion" type="range" min="0" max="100" value="65"><output id="diffusion-value">65</output></label><label>外光晕强度<input id="halo" type="range" min="0" max="100" value="35"><output id="halo-value">35</output></label><label>外光晕范围<input id="halo-size" type="range" min="0" max="40" value="15"><output id="halo-size-value">15</output></label><label>磨砂颗粒<input id="frost" type="range" min="0" max="100" value="25"><output id="frost-value">25</output></label><button type="button" id="reset-colors">恢复这组推荐配色</button>
+<label>色系偏移 <input id="palette-shift" type="range" min="-180" max="180" value="0"><output id="palette-value">0°</output></label>
+<label>色散宽度 <input id="edge-width" type="range" min="1" max="14" step=".5" value="14"><output id="width-value">14px</output></label>
+<label>色散亮度 <input id="chroma" type="range" min="0" max="100" value="100"><output id="chroma-value">100%</output></label><label><input type="checkbox" id="refraction" checked> WebGL 折射</label><span id="status" role="status"></span></div>
+<script>@@shared:haptics.js@@</script><script>@@part:navigation.js@@</script>
+
+<button class="review-link" type="button" id="portable-review-open">查看全部功能页面 ↗</button>
+<dialog id="portable-review"><h2>页面总览</h2><form method="dialog"><button type="submit">关闭</button></form>
+<div><button type="button" data-portable-route="login">欢迎与登录</button><button type="button" data-portable-route="profile">昵称与头像</button><button type="button" data-portable-route="opening">星空开场</button><button type="button" data-portable-route="home">三个功能入口</button><button type="button" data-portable-route="talk">聊聊自己</button><button type="button" data-portable-route="task">应对一件事</button><button type="button" data-portable-route="history">我的对话</button><button type="button" data-portable-route="calm">先缓一缓</button><button type="button" data-portable-route="body">正念身体扫描</button><button type="button" data-portable-route="sound">自然声音电台</button><button type="button" data-portable-route="manual">我的手册</button><button type="button" data-portable-route="preferences">交流偏好与个人模式</button><button type="button" data-portable-route="support">适合我的支持方式</button><button type="button" data-portable-route="reference">手册参考权限</button><button type="button" data-portable-route="toolkit">工具包</button><button type="button" data-portable-route="gratitude">每日感恩</button><button type="button" data-portable-route="records">我的练习与记录</button><button type="button" data-portable-route="expression-packs">情境表达句式包</button><button type="button" data-portable-route="action-record">行动力记录</button><button type="button" data-portable-route="breath">选择呼吸方式</button><button type="button" data-portable-route="practice">光球呼吸练习</button><button type="button" data-portable-route="breath-science">呼吸练习的科学依据</button><button type="button" data-portable-route="account">我的 · 账户与设置</button><button type="button" data-portable-route="states">空状态、加载与错误</button></div></dialog>
+<style>@@part:styles4.css@@</style><script>@@part:intro.js@@</script></html>
+
+<script>@@part:deck.js@@</script>
+<script>@@part:viewport.js@@</script>
+<script>@@part:workbench.js@@</script>
+<script>@@part:session.js@@</script>
+<style>body.nylos-full-demo .stage{inset:0;width:100%;height:100%;transform:none;border:0;border-radius:0}</style>

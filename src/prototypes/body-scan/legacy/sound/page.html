@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<title>nylös · 自然声音电台</title>
+<style>@@shared:styles2.css@@</style>
+<style>@@part:styles2.css@@</style>
+
+
+<script>@@shared:haptics.js@@</script>
+
+</head>
+<body data-radio-haptics>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 4.9a1 1 0 0 0-1.5.9v12.4a1 1 0 0 0 1.5.9l10-6.2a1 1 0 0 0 0-1.8Z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M9 6v12m6-12v12"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 5 5 5m0-5-5 5"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+ <symbol id="i-palette" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<main class="radio" id="radio">
+ <header class="top">
+  <a class="back" href="#"><svg aria-hidden="true"><use href="#i-back"/></svg>先缓一缓</a>
+  <span class="brand">nylös</span>
+ </header>
+
+ <div class="intro">
+  <div class="kicker"><span></span> FIELD RADIO</div>
+  <h1>自然声音电台</h1>
+ </div>
+
+ <section class="receiver" aria-label="自然电台收音机">
+  <div class="case-top" aria-hidden="true"><i></i><svg class="grille" viewBox="0 0 104 14"><defs><pattern id="grille-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill="currentColor"/></pattern></defs><rect width="104" height="14" fill="url(#grille-dots)"/></svg><i></i></div>
+  <div class="screen">
+   <svg class="field-orb" viewBox="0 0 114 114" aria-hidden="true">
+    <circle class="orb-orbit" cx="57" cy="57" r="53" fill="none" stroke="currentColor" stroke-dasharray="1 3"/>
+    <svg id="orb-print" x="12" y="12" width="90" height="90" viewBox="0 0 64 64" shape-rendering="crispEdges"></svg>
+    <path d="M57 0v7m0 100v7M0 57h7m100 0h7" stroke="currentColor" fill="none"/>
+   </svg>
+   <div class="screen-top">
+    <span class="field"><i></i> 实地录音</span>
+    <span class="channel" id="channel">CH 01 / 12</span>
+   </div>
+   <div class="readout" aria-live="polite">
+    <div class="place-code" id="place-code">SAWAI BAY · IDN</div>
+    <h2 id="station-name">塞兰岛 · 萨瓦伊湾</h2>
+    <div class="location"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="location">印度尼西亚 · 马鲁古</span><span class="meta-dot">·</span><span id="time">夜间</span></div>
+    <p id="description">浪越过珊瑚礁，林子在岸边轻响。</p>
+   </div>
+   <div class="trace" aria-hidden="true">
+    <div class="trace-bars" id="trace"></div>
+   </div>
+   <div class="screen-foot"><span id="playback-status" role="status">已调准</span><span id="elapsed">00:00 / 09:56</span></div>
+   <div class="access-row" id="station-access-row" hidden>
+    <span id="station-access"></span>
+    <button id="unlock" type="button" hidden>开通会员解锁完整版 <svg class="ui-sign ui-sign-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></button>
+   </div>
+  </div>
+
+  <div class="deck">
+   <div class="dial-head"><span>调频 <small>← 左右滑动 →</small></span><span id="dial-status"><i></i> 信号锁定</span></div>
+   <div class="dial">
+    <div class="channel-strip" id="channel-strip" tabindex="0" role="group" aria-label="频道带，可左右滑动或用方向键换台"></div>
+    <div class="needle" aria-hidden="true"></div>
+   </div>
+
+   <div class="hardware">
+    <div class="key-bed">
+     <button class="control key" id="previous" type="button" aria-label="上一站"><svg aria-hidden="true"><use href="#i-back"/></svg><small aria-hidden="true">PREV</small></button>
+     <button class="play control key" id="play" type="button" aria-label="播放"><svg aria-hidden="true"><use href="#i-play"/></svg><small aria-hidden="true">PLAY</small></button>
+     <button class="control key" id="next" type="button" aria-label="下一站"><svg aria-hidden="true"><use href="#i-next"/></svg><small aria-hidden="true">NEXT</small></button>
+    </div>
+    <button class="knob" id="knob" type="button" aria-label="调频旋钮，拖动或使用左右方向键切换"><span></span><i></i></button>
+   </div>
+
+   <div class="volume">
+    <button class="control" id="mute" type="button" aria-label="静音" aria-pressed="false"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <div class="volume-track" id="volume-track"><input id="volume" type="range" min="0" max="100" value="45" aria-label="音量"></div>
+    <span id="volume-value">45</span>
+   </div>
+  </div>
+ </section>
+
+ <footer class="tools">
+  <button class="utility" id="timer" type="button"><svg aria-hidden="true"><use href="#i-timer"/></svg><span>定时</span></button>
+  <button class="utility" id="palette" type="button" aria-expanded="false" aria-controls="palette-panel"><svg aria-hidden="true"><use href="#i-palette"/></svg><span>配色</span></button>
+ </footer>
+</main>
+
+<aside id="palette-panel" class="palette-panel" aria-labelledby="palette-title" hidden>
+ <div class="dialog-head">
+  <h2 id="palette-title">配色与音效</h2>
+  <button id="palette-close" type="button" class="control" aria-label="关闭配色面板"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+ </div>
+ <div class="palette-fields">
+  <label>机壳<input type="color" data-color="case" value="#ffffff"></label>
+  <label>显示窗<input type="color" data-color="screen" value="#000000"></label>
+  <label>键帽<input type="color" data-color="key" value="#6ad0fb"></label>
+  <label>外缘微光<input type="color" data-color="rim" value="#ffffff"></label>
+  <label>信号色<input type="color" data-color="accent" value="#8f53e9"></label>
+  <button id="palette-reset" type="button">恢复默认</button>
+ </div>
+ <div class="palette-sounds">
+  <label><input type="checkbox" id="scan-sound" checked>调频杂音</label>
+  <label><input type="checkbox" id="key-sound" checked>按键声</label>
+ </div>
+ <p class="recording-credit"><a id="recording-credit" target="_blank" rel="noopener noreferrer"></a></p>
+</aside>
+<dialog id="timer-dialog" aria-labelledby="timer-title">
+ <div class="dialog-head"><h2 id="timer-title">定时关闭</h2><form method="dialog"><button class="control" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+ <p>时间到了，电台会慢慢安静下来。</p>
+ <div class="timer-options">
+  <button type="button" data-minutes="15">15 分钟</button><button type="button" data-minutes="30">30 分钟</button><button type="button" data-minutes="60">60 分钟</button><button type="button" data-minutes="0">关闭定时</button>
+ </div>
+</dialog>
+<dialog id="unlock-dialog" aria-labelledby="unlock-title">
+ <div class="dialog-head"><h2 id="unlock-title">开通会员解锁完整版</h2><form method="dialog"><button class="control" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+ <p>解锁 <span id="member-station-count"></span> 个会员电台的完整版。此处为演示，模拟开通不会产生费用。</p>
+ <button id="demo-unlock" type="button">模拟开通会员</button>
+</dialog>
+<audio id="player-a" preload="metadata"></audio>
+<audio id="player-b" preload="none"></audio>
+<script>@@part:interaction.js@@</script>
+<script>@@part:interaction3.js@@</script>
+<script>@@part:interaction4.js@@</script></body>
+</html>
+<style>@@part:styles3.css@@</style>

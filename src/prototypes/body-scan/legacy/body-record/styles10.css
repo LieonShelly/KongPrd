@@ -1,0 +1,22 @@
+
+body.body-record #mark-guide{width:min(316px,calc(100% - 48px))!important;padding:22px 18px 12px!important}
+body.body-record #mark-guide #mark-guide-copy{font-size:clamp(18px,5.1vw,23px)!important;line-height:1.42!important;margin:0 0 7px!important}
+body.body-record #mark-guide-next{min-height:44px;padding:0 9px;font-size:13px;background:transparent;color:#eee}
+body.body-record .layout{grid-template-rows:minmax(0,1fr) auto}
+body.body-record .has-focus .layout{grid-template-rows:minmax(112px,28dvh) minmax(0,1fr);overflow:hidden}
+body.body-record .has-focus .figure{position:relative;overflow:hidden;mask-image:none}
+body.body-record .has-focus .body{
+  position:absolute;left:50%;top:50%;width:auto;height:clamp(480px,87dvh,760px);max-height:none;
+  transform:translate(calc(0% - var(--focus-x)),calc(0% - var(--focus-y)));
+  animation:nylos-focus-in 340ms cubic-bezier(.22,.75,.24,1) both;
+}
+@keyframes nylos-focus-in{
+  from{opacity:.35;transform:translate(-50%,-43%) scale(.67)}
+  to{opacity:1;transform:translate(calc(0% - var(--focus-x)),calc(0% - var(--focus-y))) scale(1)}
+}
+body.body-record .has-focus #record-editor{
+  max-height:none;min-height:0;overflow:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;
+}
+@media(max-height:600px){body.body-record .has-focus .layout{grid-template-rows:minmax(84px,22dvh) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body.body-record .has-focus .body{animation:none}}

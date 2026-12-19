@@ -1,0 +1,12 @@
+
+/* Cinematic universe skin: visual-only, existing typography and linen colors retained. */
+html{background:#030406}
+body{background:#030405}
+.app,.app.home{background:#030405;isolation:isolate;position:relative}
+.app::before{content:"";position:fixed;left:50%;top:0;bottom:0;inset-inline-start:50%;width:min(100vw,402px);transform:translateX(-50%);pointer-events:none;z-index:-1;opacity:.53;background:#030405;animation:none}
+.app::after{content:"";position:fixed;left:50%;top:0;bottom:0;width:min(100vw,402px);transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:.26;background-image:radial-gradient(circle at 14% 20%,#f2f6ff8a 0 .7px,transparent 1px),radial-gradient(circle at 71% 33%,#cfe0ff52 0 .6px,transparent 1px),radial-gradient(circle at 42% 77%,#e8eef847 0 .6px,transparent 1px);background-size:121px 121px,173px 173px,227px 227px}
+.card,.record,.pref-card,.pattern,.history-card,.tool{background:linear-gradient(145deg,#0c1017c9,#07090ed9);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.nav,.bottom-nav{background:#080b12ed}
+.chat-head{background:#05070be8}.composer,.chatbar{background:#05070bf2}
+dialog{background:#10141cf5}
+/* Existing linen panels and message bubbles intentionally use their original rules. */

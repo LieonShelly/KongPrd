@@ -1,0 +1,10 @@
+
+body.body-record #mark-guide-next{font-size:12px!important;min-width:44px;padding-inline:4px}
+body.body-record #hit:focus{outline:none!important}
+body.body-record #hit:focus-visible{outline:none!important}
+body.body-record #hit:focus-visible ~ .body-tap-cue{box-shadow:0 0 0 3px #bdd3c0}
+body.body-record .has-focus .body{animation:none;transition:none}
+body.body-record .has-focus .layout{grid-template-rows:minmax(100px,34dvh) minmax(0,1fr)}
+body.body-record .figure{background:transparent!important;box-shadow:none!important;border:0!important}
+body.body-record #record-editor .panel{padding-top:10px!important}
+@media(max-height:600px){body.body-record .has-focus .layout{grid-template-rows:minmax(76px,23dvh) minmax(0,1fr)}}

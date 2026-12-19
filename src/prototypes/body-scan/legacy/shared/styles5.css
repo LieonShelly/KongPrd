@@ -1,0 +1,13 @@
+/* Align new feature demos with NYLOS-current.html, including its final 402px overrides. */
+html{-webkit-text-size-adjust:100%}body{background:#080b11;overflow-x:hidden}
+.app{width:min(100%,402px);max-width:402px;background:radial-gradient(ellipse at 80% 0%,#19212755,transparent 55%),#101317;box-shadow:0 0 90px #0008;isolation:isolate}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#bbd4ea .7px,transparent 1px),radial-gradient(#e9e4d9 .55px,transparent 1px);background-size:81px 97px,127px 113px;background-position:12px 22px,54px 69px;opacity:.16;z-index:-1}
+.page{position:relative;padding:max(16px,env(safe-area-inset-top)) 24px calc(100px + env(safe-area-inset-bottom))}
+.record,.pref-card,.pattern{border:1px solid #ffffff28;background:linear-gradient(145deg,#101114c2,#05070ca8);box-shadow:0 28px 70px #0004,inset 0 1px #ffffff09;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-radius:22px}
+.search{background:#070a1266;border-color:#ffffff28;backdrop-filter:blur(20px)}
+.chip{background:#10111466;border-color:#ffffff28;color:#e5ddcf}
+.nav{width:min(calc(100% - 40px),362px);padding:10px 7px;bottom:max(14px,env(safe-area-inset-bottom));background:#070a12e6;border-color:#e1dbcf24;backdrop-filter:blur(22px)}
+.nav button{min-height:44px;font-size:10px;color:#7f7d78}.nav button span,.nav span{font-size:17px;margin-bottom:5px}.nav button.active{color:#f2efe8}
+dialog{max-width:402px;background:#11161bf5;backdrop-filter:blur(25px)}
+.composer{width:min(100%,402px)}.chat-head{background:#101317df}.chat-log{position:relative}
+h1{font-size:26px;line-height:1.5}.head{margin:25px 0 28px}.title{font-size:15px}.preview{color:#aaa9a5}.tag{color:#b5aa96}.time{color:#999892}

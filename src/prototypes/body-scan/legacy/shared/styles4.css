@@ -1,0 +1,264 @@
+/* Geometry specific to the retained full body-awareness flow. */
+body.body-flow{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto!important}
+body.body-flow header{padding:calc(15px + var(--safe-top,0px)) 22px 12px!important;gap:10px}
+body.body-flow header span{color:#b7c4cb!important;font-size:11px!important;letter-spacing:.1em!important}
+body.body-flow main{padding:20px 24px!important}body.body-flow main.recording{padding:0!important}
+body.body-flow h1{font-size:26px!important;font-weight:400!important}body.body-flow #cue{font-size:22px!important;line-height:1.85!important;color:#f2f2f2!important}
+body.body-flow .intro-scene p{font-size:16px!important;line-height:1.95!important;color:#c5cdd1!important}
+body.body-flow footer{padding:16px 22px calc(24px + var(--safe-bottom,0px))!important;border:0!important;font-size:12px}
+body.body-flow .record-frame{min-height:100svh!important}
+body.body-record .shell{padding:20px 22px 60px!important}body.body-record .layout{grid-template-columns:1fr!important;gap:18px!important;margin-top:15px!important}
+body.body-record .figure{height:auto!important;background:transparent!important;border:0!important;margin:0!important}
+body.body-record .body{height:360px;background:transparent!important}body.body-record .body img{opacity:.92!important;mix-blend-mode:screen}
+body.body-record .panel{padding:20px!important}.body-record .pin{background:#f6f6f5!important;border:0!important;box-shadow:0 0 0 7px #e7eff129,0 0 15px #ecf5f680!important}.body-record .pin span{background:#1b2229ed!important;color:#e7eeee!important}.body-record .figure-note,.body-record .zoom{color:#abbac1!important}
+body.body-record .pin.selected{background:#fff!important}body.body-record .field{display:block;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin-top:20px!important}
+body.preferences .page{padding-top:20px!important}.preferences .top{height:45px!important}.preferences .body-copy{white-space:pre-line}
+body.toolkit .daily strong{font-size:24px!important}
+body.toolkit .section-head h2{font-size:20px!important}.toolkit .mock-title{font-size:25px!important}.toolkit #notice{bottom:120px!important}
+body.manual .page>.brand{margin-bottom:24px}.manual #view>.page>.card{padding:23px 20px!important;margin:17px 0!important}.manual #view>.page>.card strong{font-size:22px!important}
+body.legacy-flow .app .top{min-height:54px;height:auto!important;grid-template-columns:1fr auto 1fr;padding-top:14px!important}
+body.legacy-flow .screen{padding-top:18px!important}.legacy-flow .tool-list{margin:25px 0!important}.legacy-flow .smallnote{font-size:12px!important}
+body.legacy-flow .orb,.legacy-flow .orb::before,.legacy-flow .orb::after{font-family:inherit}
+
+/* Breathing picker, evidence, and gesture. */
+.legacy-flow .breath-picker{
+  flex:1;display:flex;flex-direction:column;align-items:center;min-height:min(650px,calc(100svh - 126px));
+  text-align:center;
+}
+.legacy-flow .breath-method-input{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.legacy-flow .breath-picker [data-method-panel]{display:none}
+.legacy-flow #breath-basic:checked ~ :is(.breath-summary,.breath-rhythm) [data-method-panel="basic"],
+.legacy-flow #breath-slow:checked ~ :is(.breath-summary,.breath-rhythm) [data-method-panel="slow"],
+.legacy-flow #breath-box:checked ~ :is(.breath-summary,.breath-rhythm) [data-method-panel="box"]{display:block}
+.legacy-flow .breath-summary{width:100%}
+.legacy-flow .breath-summary h1{
+  margin:4px 0 9px!important;font-size:clamp(24px,7vw,29px)!important;line-height:1.35!important;
+}
+.legacy-flow .breath-summary p{
+  max-width:24em;margin:0 auto;color:#b5b5b5;font-size:14px;line-height:1.6;text-wrap:balance;
+}
+.legacy-flow .breath-picker .breath-preview{flex:1;min-height:clamp(164px,30svh,276px)}
+.legacy-flow .breath-picker .breath-preview .orb{width:clamp(100px,29vw,135px);pointer-events:none}
+/* Preview cycles mirror the 3–4, 4–5 and 4–4–4–4 practice rhythms. */
+.legacy-flow .breath-preview-motion{transform:scale(.94)}
+.legacy-flow #breath-basic:checked ~ .breath-preview .breath-preview-motion{animation:breath-preview-basic 7s ease-in-out infinite}
+.legacy-flow #breath-slow:checked ~ .breath-preview .breath-preview-motion{animation:breath-preview-slow 9s ease-in-out infinite}
+.legacy-flow #breath-box:checked ~ .breath-preview .breath-preview-motion{animation:breath-preview-box 16s ease-in-out infinite}
+@keyframes breath-preview-basic{
+  0%,100%{transform:scale(.94)}
+  42.857%{transform:scale(1.08)}
+}
+@keyframes breath-preview-slow{
+  0%,100%{transform:scale(.94)}
+  44.444%{transform:scale(1.08)}
+}
+@keyframes breath-preview-box{
+  0%,75%,100%{transform:scale(.94)}
+  25%,50%{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .legacy-flow .breath-picker .breath-preview-motion{animation:none!important}
+}
+.legacy-flow .breath-rhythm{font-variant-numeric:tabular-nums;color:#e4e4e4}
+.legacy-flow .breath-rhythm p{margin:0;font-size:14px;line-height:1.5}
+.legacy-flow .breath-selector{
+  display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,290px);
+  margin:19px 0 0;padding:3px;border:0;border-radius:999px;background:#141414;
+}
+.legacy-flow .breath-selector label{
+  display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:999px;color:#b8b8b8;
+  font-size:13px;cursor:pointer;touch-action:manipulation;
+}
+.legacy-flow #breath-basic:checked ~ .breath-selector [for="breath-basic"],
+.legacy-flow #breath-slow:checked ~ .breath-selector [for="breath-slow"],
+.legacy-flow #breath-box:checked ~ .breath-selector [for="breath-box"]{background:#333;color:#fff}
+.legacy-flow #breath-basic:focus-visible ~ .breath-selector [for="breath-basic"],
+.legacy-flow #breath-slow:focus-visible ~ .breath-selector [for="breath-slow"],
+.legacy-flow #breath-box:focus-visible ~ .breath-selector [for="breath-box"]{outline:2px solid #fff;outline-offset:-2px}
+.legacy-flow .breath-start{
+  width:min(100%,214px);min-height:48px;margin:18px 0 0;padding:8px 18px;border:1px solid #e8e8e8;
+  border-radius:999px;background:transparent;color:#f2f2f2;font-size:16px;
+}
+.legacy-flow .breath-start:active{background:#282828}
+.legacy-flow .breath-science-link{
+  align-self:flex-end;min-height:44px;margin:8px 0 0;padding:0;background:none;border:0;
+  color:#b9b9b9;font-size:12px;text-align:right;
+}
+.legacy-flow .breath-evidence h1{margin:0 0 16px!important;font-size:clamp(23px,6.5vw,29px)!important;line-height:1.38!important}
+.legacy-flow .breath-reading{margin:9px 0 0;padding-left:1.3em}
+.legacy-flow .breath-reading li+li{margin-top:5px}
+@media(max-height:680px){
+  .legacy-flow .breath-picker .breath-preview{min-height:146px}
+  .legacy-flow .breath-selector{margin-top:12px}
+  .legacy-flow .breath-start{margin-top:13px}
+}
+.legacy-flow .breath-evidence section{padding:12px 0;border-bottom:1px solid #fff2}
+.legacy-flow .breath-evidence h2{font-size:17px!important;margin:0 0 6px}
+.legacy-flow .breath-evidence p,.legacy-flow .breath-evidence a{font-size:14px;line-height:1.7}
+.legacy-flow .breath-evidence p{margin:0 0 9px}
+.legacy-flow .breath-evidence a{color:#c0d8ee;text-underline-offset:3px}
+.legacy-flow .orb.timed{transform:scale(.78);transition:transform var(--breath-time,0s) ease-in-out}
+.legacy-flow .orb.timed.full{transform:scale(1.21)}
+.legacy-flow #orbButton{touch-action:none;user-select:none;-webkit-touch-callout:none}
+@media(prefers-reduced-motion:reduce){.legacy-flow .orb.timed{transition:none}}
+
+body.body-flow:has(main.recording){grid-template-rows:1fr}
+body.body-record #record-back{min-height:44px}
+body.body-record #hit{touch-action:none}
+body.body-record .figure .zoom{position:static;max-width:none;padding:4px 0 8px;text-align:center;line-height:1.65}
+.body-record .figure .zoom p{margin:0 0 13px;color:inherit;font-size:13px}
+.body-record .figure .zoom #body-flip-hint{margin-bottom:4px;font-size:17px;font-weight:500;color:#eef2f3}
+
+.toolkit{--practice-yellow:#f0d17c;--practice-blue:#9ac8e8;--practice-green:#a6d2ae}
+.toolkit #reminder>span:first-child{color:var(--practice-yellow)!important;font-weight:500}
+body.toolkit #home .daily #gratitude{margin-top:15px!important;background:var(--practice-green)!important;color:#172127!important;text-align:center;min-height:48px}
+.toolkit :is([data-tool="一句话表达练习"],#expression-packs,[data-expression-pack]){--glass-fill:var(--practice-yellow)}
+.toolkit [data-tool]:not([data-tool="一句话表达练习"]){--glass-fill:var(--practice-blue)}
+.toolkit #action-record{--glass-fill:var(--practice-green)}
+.toolkit :is(#collection,#saved-items .card){--glass-fill:var(--nylos-white-color)}
+body.toolkit :is([data-tool],#expression-packs,[data-expression-pack],#action-record,#collection,#saved-items .card) :is(strong,small){color:#172127!important}
+body.toolkit #collection .plus{color:#172127!important}
+.toolkit .phrase-free{margin-top:24px;padding-top:18px;border-top:1px solid #fff2}
+.toolkit .phrase-examples{padding:3px 0 12px}
+.toolkit .phrase-examples p,.toolkit .action-week-history p{white-space:pre-line}
+.toolkit #action-form label small{display:block;margin-top:4px;color:#b8bfc1}
+.toolkit .practice-countdown{margin:14px 0 22px}
+.toolkit .practice-countdown-actions{display:flex;gap:10px;align-items:center}
+.toolkit .practice-countdown-actions input{width:95px}
+.toolkit .practice-countdown-actions .secondary{margin:0!important}
+.toolkit .action-week-history summary{cursor:pointer;padding:12px 0}
+
+/* The reminder form and body confirmation use dark surfaces with readable controls. */
+body.toolkit #sheet:has(#reminder-message),body.body-record #modal{
+  --sheet-ink:#f6f8fa;
+  --sheet-muted:#d4dfe6;
+  color-scheme:dark;
+  background:#263039!important;
+  color:var(--sheet-ink)!important;
+  box-shadow:0 16px 44px #0009!important;
+}
+body.toolkit #sheet:has(#reminder-message) :is(#time,#reminder-message){
+  background:#141d24!important;
+  color:#f6f8fa!important;
+  border:1px solid #71818d!important;
+  -webkit-text-fill-color:currentColor;
+}
+body.toolkit #sheet:has(#reminder-message) #time:disabled{color:#c9d5dd!important;opacity:1}
+body.toolkit #sheet:has(#reminder-message) #reminder-message::placeholder{color:#becdd7!important}
+body.toolkit #sheet:has(#reminder-message) #enabled{accent-color:#b2dbba!important}
+body.toolkit #sheet:has(#reminder-message) #close,body.body-record #modal #close{
+  color:var(--sheet-ink)!important;
+  background:#414f5a!important;
+}
+body.body-record #modal .entry{background:#151f27!important;color:var(--sheet-ink)!important}
+body.body-record #modal .entry strong{color:var(--sheet-ink)!important}
+body.body-record #modal :is(p,.eyebrow){color:var(--sheet-muted)!important}
+
+/* Hold-to-speak controls shared by both conversation modes. */
+.chat .voice-trigger{
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  border:1px solid #ffffff22;border-radius:50%;color:#bebebe;
+  background:#202020;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s,background-color .16s;
+}
+.chat .voice-trigger svg{width:24px;height:24px}
+.chat .voice-trigger:is(:active,[aria-pressed="true"]){transform:scale(.91);background:#333}
+.chat .voice-trigger[data-complete]{background:#444;color:#fff}
+.chat .voice-overlay[hidden]{display:none}
+.chat .voice-overlay{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  padding:24px;background:#000a;pointer-events:none;
+}
+.chat .voice-panel{
+  --voice-light:#eee;
+  display:grid;justify-items:center;gap:15px;width:min(100%,330px);
+  padding:24px 18px 21px;border:1px solid #ffffff24;border-radius:27px;
+  color:#eee;background:#161616;
+  text-align:center;
+}
+.chat .voice-orb{
+  display:grid;place-items:center;width:72px;height:72px;border-radius:50%;
+  color:#202020;background:var(--voice-light);
+}
+.chat .voice-orb svg{width:31px;height:31px}
+.chat .voice-time{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.chat .voice-level{display:flex;align-items:center;gap:4px;height:22px;color:var(--voice-light)}
+.chat .voice-level i{width:3px;height:9px;background:currentColor;border-radius:4px}
+.chat .voice-level i:nth-child(even){height:15px;animation-delay:-.32s}
+.chat .voice-level i:nth-child(3){height:20px;animation-delay:-.53s}
+.chat .voice-overlay[data-state="listening"] .voice-level i{animation-name:chat-voice-wave;animation-duration:.85s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes chat-voice-wave{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.chat .voice-overlay[data-state="cancel"] .voice-panel{--voice-light:#aaa;border-color:#777}
+.chat .voice-overlay[data-state="cancel"] .voice-hint{color:var(--voice-light)}
+.chat .voice-hint,.chat .voice-note{margin:0}
+.chat .voice-hint{font-size:14px}
+.chat .voice-note{font-size:11px;line-height:1.55;color:#aaa}
+@media(prefers-reduced-motion:reduce){
+  .chat .voice-trigger{transition:none}
+  .chat .voice-overlay[data-state="listening"] .voice-level i{animation:none}
+}
+
+/* Phone spacing and edge definition for the conversation and practice screens. */
+body.chat .record{
+  border:1px solid #f4f6f820!important;
+  box-shadow:inset 0 .5px 0 #ffffff15!important;
+}
+body.chat .chat-log>.intro{margin-top:2px}
+body.chat .chat-head>.back,body.preferences .top>.back{
+  display:grid;place-items:center;min-width:44px;padding:0!important;
+  font-family:system-ui,sans-serif!important;font-size:34px!important;line-height:1;
+}
+@media(max-width:500px){
+  body.body-flow header{padding:calc(9px + var(--safe-top,0px)) 16px 8px!important}
+  body.body-flow header button{min-height:44px;padding-inline:9px}
+  body.body-flow main:not(.recording){padding:16px 22px!important}
+  body.body-flow h1{font-size:clamp(23px,6vw,26px)!important;line-height:1.4!important}
+  body.body-flow #cue{font-size:clamp(18px,5.2vw,22px)!important;line-height:1.7!important}
+  body.body-flow .intro-scene p{line-height:1.75!important}
+  body.body-flow footer{padding:10px 16px calc(16px + var(--safe-bottom,0px))!important}
+  body.body-record .shell{padding:12px 18px calc(34px + var(--safe-bottom,0px))!important}
+  body.body-record #markTitle{font-size:clamp(20px,5.6vw,24px)!important;line-height:1.45!important;margin:14px 0 6px!important}
+  body.body-record #markIntro{margin:0;line-height:1.6;font-size:14px}
+  body.body-record .layout{gap:12px!important;margin-top:11px!important}
+  body.body-record .figure .zoom{padding:2px 0 5px}
+  body.body-record .figure .zoom p{margin-bottom:7px}
+  body.body-record .figure .zoom #body-flip-hint{font-size:15px}
+  body.body-record .body{height:clamp(278px,42svh,352px)}
+  body.body-record .panel{padding:16px!important}
+}
+body.chat .chat-head>.back,body.preferences .top>.back{font-size:0!important}
+body.chat .chat-head>.back::before,body.preferences .top>.back::before{
+  content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);
+}
+body.chat .quick-item>span:last-child,body.preferences .arrow{font:22px/1 system-ui,sans-serif}
+body.legacy-flow .app:has(.breath-picker){background:#000!important}
+body.legacy-flow .app:has(.breath-picker)::after{display:none!important}
+body.legacy-flow .app:has(.breath-picker) .screen{padding-top:12px!important}
+
+/* A long press reveals the action without adding anything to the resting bubble. */
+.chat .chat-log .bubble{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chat .chat-log .bubble[data-manual-copy]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+.chat .message-copy{
+  position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:74px;min-height:44px;padding:0 14px;
+  border:1px solid #ffffff29;border-radius:12px;background:#242424;color:#fff;
+  font-size:13px;box-shadow:0 5px 14px #0008;
+}
+.chat .bubble.user .message-copy{left:auto;right:0}
+.chat .message-copy:is(:hover,:focus-visible,:active){background:#383838}
+.chat .chat-copy-buffer{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.chat .reply-wait{display:flex;align-items:center;gap:9px}
+.chat .reply-wait i{width:7px;height:7px;border-radius:50%;background:#d5c6ff;box-shadow:0 0 10px #be9cff;animation:chat-wait 1.8s ease-in-out infinite}
+.chat .send:disabled{opacity:.5}
+@keyframes chat-wait{50%{opacity:.4;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.chat .reply-wait i{animation:none}}
+
+/* Focus the complete conversation search field, including both icons. */
+body.chat .search input{flex:1;min-width:0}
+body.chat .search input:focus-visible{outline:none!important}
+body.chat .search:focus-within{
+  box-shadow:inset 0 0 0 1px #bacbd4,0 0 10px #bacbd440!important;
+}
