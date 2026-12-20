@@ -200,7 +200,8 @@ fix: 修正文档列表日期排序
   npm run ship -- "docs: 更新每日 Check-in 验收标准" docs/prd/checkin/每日Check-in.md
   ```
 
-  依次执行：确认在 `main` → `npm run check` → `npm run build` → 只提交传入路径 → `git pull --rebase origin main` → `git push origin main`。
+  依次执行：确认在 `main` → `npm run check` → `npm run build` → 只提交传入路径 → `git pull --rebase --autostash origin main` → `git push origin main`。
+  未提交的其他改动会被临时暂存并在拉取后恢复；冲突时停止并报告。
 - 一次提交只传同一类路径：文档与原型分开提交。
 - 禁止 `git push --force`、`git reset --hard`、`git add -A`、`git add .`、`--no-verify`。
 - 仓库里可能有别人未提交的改动：只操作你传入的路径，不暂存、不还原其他文件。

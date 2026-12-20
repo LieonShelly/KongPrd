@@ -30,7 +30,7 @@ npm run build
 
 git add -A -- "$@"
 git commit -m "$msg" -- "$@"
-git pull --rebase origin main
+git pull --rebase --autostash origin main
 git push origin main
 
 echo "已提交并推送到 origin/main：$msg"
