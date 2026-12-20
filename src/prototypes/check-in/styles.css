@@ -1,0 +1,65 @@
+.prototype-viewport:has(> .ci) { padding:0; background:var(--ci-black); box-shadow:none }
+.ci {
+  background:var(--ci-black); color:var(--ci-white); font: 400 var(--ci-text)/1.4 var(--font-sans);
+  height:100%; min-height:740px; padding:44px 0 24px; position:relative;
+  display:flex; flex-direction:column; align-items:center; overflow:hidden;
+}
+.ci-feel:not([hidden]) { display:contents }
+.ci button,.ci input,.ci summary { min-height:44px; min-width:44px; font:inherit; color:inherit; border:none; background:none; border-radius:var(--radius-pill) }
+.ci button { cursor:pointer }
+.ci button:active,.ci button:disabled { opacity:.44 }
+.ci h2 { margin:10px 0; font-size:var(--ci-title); color:inherit }
+.ci .ci-back { margin-left:22px; align-self:start; background:var(--ci-glass); font-size:var(--ci-title) }
+.ci-field { width:100%; flex:1; position:relative; container-type:inline-size; touch-action:pan-y }
+.ci-field > button {
+  --d:min(28.86cqw,80px);
+  position:absolute; left:50%; top:50%; translate:-50% -50%; width:var(--d); height:var(--d);
+  color:var(--ink); isolation:isolate;
+  &.ci-group { transition:width .68s,height .68s,left .68s,top .68s; }
+}
+.ci-field > button span { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; isolation:isolate; animation:ci-float calc(6.8s + var(--i)*.45s) ease-in-out calc(var(--i)*-1.4s) infinite alternate;
+}
+.ci-field > button span::before { content:''; position:absolute; inset:-30%; z-index:-1; pointer-events:none;
+  background:radial-gradient(closest-side,rgb(var(--tone)) 33%,rgba(var(--tone),.96) 46%,rgba(var(--tone),.37) 64%,transparent 89%) }
+.ci-field > button[aria-pressed=true] { font-weight:bold; box-shadow:inset 0 0 12px var(--ci-glass) }
+.ci .ci-parent { left:calc(50% - .615*var(--d)); top:calc(50% - .615*var(--d)) }
+.ci .ci-parent:nth-child(even) { left:calc(50% + .615*var(--d)) }
+.ci .ci-parent:nth-child(n+3) { top:calc(50% + .615*var(--d)) }
+.ci .ci-group { --d:min(20cqw,54px); top:44% }
+.ci .ci-group:first-child { --d:min(42cqw,112px) }
+.ci .ci-group:nth-child(2) { left:17%; top:60% }
+.ci .ci-group:nth-child(3) { left:19%; top:24% }
+.ci .ci-group:nth-child(4) { top:11% }
+.ci .ci-group:nth-child(5) { left:82%; top:31% }
+.ci .ci-group:nth-child(6) { left:68%; top:73% }
+.ci-dots { position:absolute; bottom:0; left:50%; translate:-50%; display:flex }
+.ci-dots button:not([aria-pressed=true]) { opacity:.32 }
+.ci-tray { display:flex; width:94%; overflow:auto; gap:8px; justify-content:safe center; height:44px }
+.ci-tray button { flex:none; background:var(--base); color:var(--tag); padding:0 14px; white-space:nowrap }
+.ci-extras { display:flex; gap:10px; margin:8px }
+.ci-extras button { background:var(--ci-glass); padding:0 18px }
+.ci-extras [aria-pressed=true] { background:var(--ci-special); color:var(--ci-black) }
+.ci form,.ci .ci-save,.ci-scales { width:min(330px,88%); margin:6px auto }
+.ci form { display:flex; background:var(--ci-glass); border-radius:var(--radius-pill); padding:4px 12px }
+.ci input { flex:1; width:100%; padding:0 6px }
+.ci .ci-save { color:var(--ci-black); background:var(--ci-white); height:58px; font-weight:bold }
+.ci-scales { margin:auto; display:grid; gap:60px }
+.ci-scales span { display:flex; justify-content:space-between }
+.ci-scales label { accent-color:var(--ci-energy) }
+.ci-scales label+label { accent-color:var(--ci-mood) }
+.ci output { font:var(--ci-title) Georgia,serif }
+.ci dialog,.ci-home details { background:var(--ci-panel); color:inherit; border:none; text-align:center; border-radius:var(--radius-lg); width:min(330px,90%); padding:16px }
+.ci dialog button,.ci-home button { display:block; margin:auto }
+.ci-home,.ci-fusion { position:absolute; inset:0; display:grid; place-items:center }
+.ci-home img { width:100%; height:100%; position:absolute; object-fit:contain }
+.ci-home details { position:absolute; bottom:28px }
+.ci-fusion { --duration:2s; animation:ci-out .35s calc(var(--duration) + .65s) forwards }
+.ci-fusion.full { --duration:3.05s }
+.ci-fusion canvas,.ci-fusion i { position:absolute; border-radius:var(--radius-pill); animation:ci-merge var(--duration) ease-in-out both }
+.ci-fusion canvas { width:65%; mask-image:radial-gradient(closest-side,var(--ci-black) 35%,transparent); animation-name:ci-in }
+.ci-fusion i { width:22%; aspect-ratio:1; filter:blur(16px) }
+@keyframes ci-float { to { transform:translate(3px,-6px) scale(1.055) } }
+@keyframes ci-merge { from { transform:translateX(145px) } to { transform:translateX(0); opacity:0 } }
+@keyframes ci-in { 0%,25% { opacity:0; transform:scale(.4) } }
+@keyframes ci-out { to { opacity:0 } }
+@media (prefers-reduced-motion:reduce) { .ci-field > button span,.ci-field > button { animation:none; transition:none } }

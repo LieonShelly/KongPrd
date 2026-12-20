@@ -11,6 +11,13 @@ export type PrototypeMeta = {
 
 export const prototypes: PrototypeMeta[] = [
   {
+    slug: 'check-in',
+    title: 'nylös · 每日 Check-in V5 R55',
+    summary: '从感受词开始，返回可体验评分和确认。完成后可模拟时段或主动记录。',
+    updated: '2026-12-20',
+    load: () => import('./check-in'),
+  },
+  {
     slug: "body-scan",
     title: "NYLÖS · 正念身体扫描",
     summary: "草稿 · 360° 旋转定位、分级记录、全身预览、保存确认及历史回看。",
