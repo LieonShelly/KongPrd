@@ -1,0 +1,153 @@
+/* Figma 283:691 / 756 / 899 / 485，按画布高度等比映射。 */
+:root {
+  --black:#000; --white:#fff; --text:#e3e2e9; --muted:#ffffff99;
+  --fill:#ffffff1a; --line:#2d303b; --blue:#88d8ff; --selected:#192431;
+  --sheet:#242424cc; --glass:#1f1f1f6e; --track:#626363;
+  --round:999px; --card:24px; --input:16px; --tick:2px; --sheet-radius:32px;
+  --small:13px; --body:14px; --regular:16px; --action:18px; --title:20px;
+  --light:#9df297; --medium:#f2ef97; --heavy:#ce7474;
+  color-scheme:dark;
+}
+* {box-sizing:border-box}
+[hidden],#tabs,.choosing :is(#record-editor,.record-actions,#side-controls),.is-editing .record-tools {display:none!important}
+body {margin:0;background:var(--black);color:var(--text);font:var(--body)/1.5 -apple-system,"PingFang SC",sans-serif}
+button,input,textarea,summary {font:inherit;color:inherit;border:none;background:none;padding:0;min-height:44px}
+button,summary {min-width:44px;cursor:pointer;touch-action:manipulation}
+button:active {opacity:.65}
+.shell {height:100dvh;position:relative;overflow:hidden}
+.head {position:absolute;inset:8.64% 7.46% auto;text-align:center;font-size:var(--title);line-height:44px;color:var(--white)}
+#record-back {position:absolute;left:0;border-radius:var(--round);background:linear-gradient(130deg,var(--fill),transparent);border:1px solid var(--fill);display:grid;place-items:center}
+#map-intro {position:absolute;top:15.1%;left:7.46%}
+h1,h2,p {margin:0}
+h1,h2 {font-size:var(--title);line-height:38px}
+#markIntro {margin-top:4px;color:var(--muted);font-size:var(--body)}
+.body {position:absolute;left:50%;transform:translateX(-50%);top:29.18%;height:48.05%;aspect-ratio:142/420}
+.hit,#pins {position:absolute;inset:0;touch-action:none}
+#pins {pointer-events:none}
+.pin {position:absolute;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:var(--round);background:color-mix(in srgb,var(--glow,var(--white)) 50%,transparent);box-shadow:0 0 8.52px 2.56px color-mix(in srgb,var(--glow,var(--white)) 21%,transparent)}
+.pin::before {content:"";position:absolute;inset:-10px;background:radial-gradient(closest-side,var(--glow,var(--muted)),transparent);opacity:.32}
+.pin::after {content:"";position:absolute;left:50%;top:50%;width:132px;height:150px;transform:translate(-50%,-50%) rotate(-11.12deg);background:var(--halo,url('/prototypes/body-scan/images/fig-Ellipse2763.svg')) center/contain no-repeat;mix-blend-mode:screen}
+.pin:not(.selected) {opacity:.6}
+.pin span {position:absolute;left:16px;top:-12px;white-space:nowrap;background:var(--sheet);padding:4px 10px;border-radius:var(--round)}
+.label-left span {left:auto;right:16px}
+.pin:not(.selected) span,.choosing .pin span,.is-editing .pin span,.zoom .pin:not(.selected) {display:none}
+[data-degree="轻度"] {--glow:var(--light);--halo:url('/prototypes/body-scan/images/fig-Ellipse2765.svg')}
+[data-degree="中度"] {--glow:var(--medium);--halo:url('/prototypes/body-scan/images/fig-EllipseMedium.svg')}
+[data-degree="重度"] {--glow:var(--heavy);--halo:url('/prototypes/body-scan/images/fig-Ellipse2764.svg')}
+.zoom .body {top:31.92%;height:55.26%;width:82%;aspect-ratio:auto}
+.zoom .body>img {display:none}
+.zoom .body::before {content:"";position:absolute;background:url('/prototypes/body-scan/images/fig-Image642.png') left top / 100% 100% no-repeat;width:245.84dvh;height:123.01dvh;left:calc(50% - 42.1dvh);top:calc(-9.15% + var(--zoom-y,-30%));clip-path:inset(17.59% 66.63% 37.49% 0);mask-image:linear-gradient(transparent 17.59%,black 20%,black 44%,transparent 59%)}
+.zoom #pins {top:var(--zoom-y,-30%);height:212%}
+#degree {position:fixed;inset:59.61% 0 auto;margin:auto;width:min(295px,90%);height:121px;border:0;border-radius:var(--card);padding:22px 29px;background:var(--glass);backdrop-filter:blur(7.3px);color:var(--white);overflow:visible}
+#degree.upper {top:31%}
+#degree::backdrop {background:transparent}
+#degree-scale {display:flex;margin-top:3px}
+#degree-scale button {display:flex;flex:1;align-items:center;justify-content:space-between;padding-right:5px}
+#degree-scale i {width:4px;height:26px;border-radius:var(--tick);background:var(--track)}
+#degree-scale .lit {background:var(--glow)}
+#degree-label {display:block;font-size:var(--small);color:var(--glow);opacity:.72;font-style:italic;margin-top:-5px}
+#degree-clear {position:absolute;right:18px;top:10px;color:var(--muted);font-size:var(--small)}
+.record-actions {position:absolute;bottom:max(24px,4dvh);left:9%;width:82%;display:flex;flex-direction:column;gap:6px;text-align:center}
+.primary,.secondary,#close {width:100%;border-radius:var(--round);background:var(--fill);min-height:clamp(44px,7dvh,61px);font-weight:600;font-size:var(--action);color:var(--white)}
+.record-tools {order:2;display:flex;justify-content:space-evenly;color:var(--muted);font-size:var(--regular)}
+#map-status:empty,#mark-summary:empty {display:none}
+#mark-summary {max-height:10dvh;overflow:auto}
+.mark-summary {width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#record-editor {position:absolute;inset:21.51% 0 0;background:rgb(38 38 38 / 72%);backdrop-filter:blur(9px);border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;box-shadow:inset 0 1px var(--muted);overflow:auto;scroll-padding-bottom:110px}
+.panel {padding:2.7dvh 9% 130px 8.2%;position:relative}
+#overview {float:right;border-radius:var(--round);padding:0 15px;font-size:var(--small);color:var(--muted);background:var(--fill);border-block:6px solid transparent;background-clip:padding-box}
+h2 {font-weight:400}
+.field,.hint {display:block;margin:2.65dvh 0 .8dvh}
+input,textarea {width:100%;background:var(--fill);border-radius:var(--input);font-size:var(--regular);padding:10px 16px}
+textarea {height:13dvh;resize:none;border-radius:var(--card);font-size:var(--body)}
+#area-options {display:inline-block;margin-top:10px}
+summary {list-style:none;font-size:var(--small);color:var(--muted);line-height:44px}
+#area-options[open] {background:var(--black);border-radius:var(--input);padding:0 12px;width:70%}
+#areas {display:flex;flex-wrap:wrap}
+#areas button {padding:0 8px}
+.word-grid,.word-other {display:grid;grid-template-columns:repeat(5,1fr);gap:7px 9px}
+.word-other {display:flex;flex-wrap:wrap;margin-top:10px;gap:6px}
+.words .chip {background:var(--fill);border:1px solid var(--line);border-radius:var(--round)}
+.word-other .chip {background:color-mix(in srgb,var(--black) 45%,transparent);font-size:var(--small);padding:0 10px;color:var(--muted)}
+.words .active {background:var(--selected);border-color:var(--blue);color:var(--blue)}
+#remove {float:right;color:var(--muted);margin-top:10px}
+#change-degree {position:absolute;right:9%;top:calc(5.35dvh + 26px);color:var(--blue);font-size:var(--small)}
+.is-editing .record-actions {bottom:max(24px,3.55dvh);box-shadow:0 12px 24px 12px var(--sheet);border-radius:var(--round)}
+#confirm-mark,#save {background:var(--white);color:var(--black)}
+#modal {width:92%;max-height:90dvh;background:var(--sheet);backdrop-filter:blur(24px);padding:20px;border:1px solid var(--fill);border-radius:var(--card)}
+#modal::backdrop {background:var(--glass)}
+#modal button {margin-top:9px;font-size:var(--regular)}
+.preview-items {max-height:40dvh;overflow:auto}
+#modal .entry {margin:10px 0;background:var(--fill);border-radius:var(--input);padding:12px;overflow-wrap:anywhere;cursor:pointer}
+#status,#map-status {color:var(--medium)}
+.toast {position:fixed;bottom:12%;left:10%;background:var(--sheet);padding:16px;border-radius:var(--input)}
+
+#record-editor {padding-bottom:calc(7dvh + 30px);display:flex;flex-direction:column;overflow:hidden}
+.panel {overflow:auto;padding-bottom:20px;scroll-padding-bottom:20px}
+.status:not(:empty) {position:sticky;top:0;background:var(--black);z-index:3}
+#degree-scale {width:240px;max-width:calc(100% + 3px)}
+#degree-scale button {padding-right:6px}
+#degree-scale i {flex-shrink:0}
+
+/* 全身转盘、预览及保存确认对应 283:690、837、595、278。 */
+.body {top:25%;height:46%;aspect-ratio:144/420}
+#turn-model {display:block;width:100%;height:100%;pointer-events:none}
+.zoom #turn-model {visibility:hidden}
+#flip-body {position:absolute;left:50%;transform:translateX(-50%);top:68%;width:207px;height:10%;background:url('/prototypes/body-scan/images/fig-3DRotate.svg') center/contain no-repeat;touch-action:none;user-select:none}
+#direction {position:absolute;left:100%;white-space:nowrap;font-size:var(--small);color:var(--muted)}
+:is(.choosing,.is-editing) #flip-body,.choosing .pin:not(.selected),.is-editing #mark-summary {display:none}
+.record-actions {bottom:max(24px,3dvh);gap:0}
+#mark-summary {display:flex;overflow:auto;gap:10px;position:absolute;bottom:calc(100% + 10px);width:100%}
+.mark-summary {flex:none;width:auto;max-width:100%;font-size:var(--small);padding:0 12px;border-radius:var(--round);background:var(--fill)}
+.populated:not(.is-editing,.choosing,.previewing) .body {height:40%}
+.populated:not(.is-editing,.choosing,.previewing) #flip-body {top:61%}
+#map-status:not(:empty) {position:fixed;top:4%;left:5%;width:90%;background:var(--black);font-size:var(--small)}
+#preview-root,.previewing :is(.record-actions,#map-intro,.head strong) {display:none}
+.previewing #preview-root {display:block}
+.previewing .body {top:15%;height:37%}
+.previewing #flip-body {top:48%;height:9%}
+.previewing .pin span {display:block;border:1px solid var(--glow,var(--muted));color:var(--glow,var(--text));font-size:var(--small);max-width:132px;overflow:hidden;text-overflow:ellipsis}
+.preview-title {position:absolute;left:22%;width:56%;top:8.64%;text-align:center;font-size:var(--title);font-weight:600;line-height:44px}
+.preview-list {position:absolute;inset:57% 8.6% calc(8dvh + 28px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.preview-count,.preview-controls,.preview-heading {display:flex;align-items:center;justify-content:space-between}
+.preview-count {font-size:var(--action);margin-bottom:10px}
+.preview-count span,.preview-heading p {font-size:var(--body);color:var(--muted)}
+.scan-card + .scan-card {margin-top:18px}
+.preview-controls {position:absolute;bottom:max(24px,3.5dvh);left:8.6%;width:82.8%;gap:14px}
+.preview-controls .primary {width:64%;font-size:var(--regular)}
+#modal.save-sheet {position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:85dvh;padding:24px 8.6% max(24px,4dvh);border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;backdrop-filter:blur(13px)}
+#modal.save-sheet::backdrop {background:transparent}
+.save-sheet .preview-heading {display:block;margin-bottom:18px}
+#modal.save-sheet #close {position:absolute;top:14px;right:8%;width:auto;min-height:44px;padding:0 14px;background:var(--fill);border-radius:var(--round);font-size:var(--small)}
+.save-sheet .preview-items {max-height:36dvh;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#modal.save-sheet .scan-card {margin-top:0;font-size:var(--body)}
+#modal.save-sheet .scan-card + .scan-card {margin-top:20px}
+.save-sheet .hint {margin:10px 0 14px}
+#modal.save-sheet #discard-record {background:none;min-height:44px;margin:0;font-weight:400;color:var(--muted);font-size:var(--body)}
+.shell:has(+ dialog[open]) .pin span {display:none}
+body:has(.save-sheet[open]) .previewing :is(.preview-list,.preview-controls,#flip-body,.pin span) {visibility:hidden}
+body:has(.save-sheet[open]) .previewing .body {top:28%;height:48%}
+#modal.save-sheet {padding-bottom:max(24px,3dvh)}
+.save-sheet .preview-items {max-height:min(310px,calc(82dvh - 269px))}
+#modal.save-sheet .hint:empty {display:none}
+.save-sheet .scan-card {min-height:min(145px,17.5dvh);padding:10px 14px}
+.save-sheet .scan-crop canvas {height:min(116px,14dvh);object-fit:cover}
+#modal.save-sheet .scan-card + .scan-card {margin-top:min(20px,2dvh)}
+#modal.save-sheet .preview-heading {margin-bottom:12px}
+#modal.save-sheet .hint {margin:8px 0}
+#modal.save-sheet #save {margin-top:4px}
+#direction {left:calc(100% - 17px);top:35%;font-variant-numeric:tabular-nums}
+.preview-list {bottom:calc(8dvh + 34px);scroll-padding-block:8px}
+.preview-list .scan-card:last-child {margin-bottom:6px}
+.previewing #direction {font-size:var(--small)}
+#turn-model {touch-action:none}
+body:has(.save-sheet[open]) .preview-title {display:none}
+body:has(.save-sheet[open]) .previewing :is(.head strong,#map-intro) {display:block}
+body:has(.save-sheet[open]) .previewing #map-intro {visibility:visible}
+#modal.save-sheet {background:rgb(36 36 36 / 78%)}
+@media (max-width:355px) {
+  #direction {left:80%}
+  #markIntro {max-width:92%}
+  .word-grid {gap:5px}
+  .word-other .chip {padding-inline:6px}
+}

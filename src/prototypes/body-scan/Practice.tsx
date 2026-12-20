@@ -6,8 +6,8 @@ function clock(time: number) {
   return Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0')
 }
 
-export default function Practice({ voice, end, owner }: {
-  voice: Voice; end: () => void; owner: Window
+export default function Practice({ voice, end, owner, onListen }: {
+  voice: Voice; end: () => void; owner: Window; onListen: () => void
 }) {
   const track = useRef<HTMLAudioElement>(null)
   const ambient = useRef<HTMLAudioElement>(null)
@@ -65,7 +65,7 @@ export default function Practice({ voice, end, owner }: {
       }}>{music ? '关闭背景音' : '开启背景音'}</button>
       {error && <p id="soundNote" role="status">{error}</p>}
     </footer>
-    <audio ref={track} src={src}
+    <audio onPlaying={onListen} ref={track} src={src}
       onTimeUpdate={e => setTime(e.currentTarget.currentTime)} onEnded={end} />
     <audio ref={ambient} src={background.src} loop />
   </>

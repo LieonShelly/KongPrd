@@ -47,19 +47,55 @@ function practiceRecords() {
     }
     const scores = record?.before && record?.after
       ? '<dl class="practice-scores"><div><dt>能量</dt><dd>'+esc(record.before.energy)+' → '+esc(record.after.energy)+' / 10</dd></div><div><dt>心情</dt><dd>'+esc(record.before.mood)+' → '+esc(record.after.mood)+' / 10</dd></div></dl>' : '';
+    if (record?.marks?.length && record.marks.every(m=>m.figure===3)) {
+      const marks=record.marks;
+      const first=marks.find(m=>Number.isFinite(m.x));
+      const map=first?'<div class="history-figure"><canvas width="288" height="840"></canvas><div id="history-pins"></div></div>':'';
+      page(item.name,record.date,scores+map+'<h2>身体记录详情 · 共'+marks.length+'处</h2>'+scanCards(marks,true),practiceRecords);
+      const view=$('#view');
+      scanFigure.fill(view,marks);
+      function showMark(m) {
+        if(!Number.isFinite(m.x))return;
+        const target=view.querySelector('.history-figure canvas');
+        scanFigure.ready.then(()=>scanFigure.draw(target,scanFigure.angleOf(m)));
+        $('#history-pins').innerHTML=marks.map((a,i)=>Number.isFinite(a.x)&&scanFigure.angleOf(a)===scanFigure.angleOf(m)?
+          '<i data-degree="'+esc(a.degree)+'" style="left:'+a.x*100+'%;top:'+a.y*100+'%"><span class="'+(a.x>.52?'label-left':'')+'">'+(i+1)+' · '+esc(a.words.join('、')||a.location)+'</span></i>':'').join('');
+      }
+      if(first)showMark(first);
+      view.querySelectorAll('[data-edit]').forEach(card=>card.onclick=()=>{
+        const m=marks[+card.dataset.edit];
+        if(!Number.isFinite(m.x))return;
+        showMark(m);
+        view.querySelector('.history-figure').scrollIntoView({block:'center'});
+      });
+      return;
+    }
     const body = record ? (record.marks || []).map(mark => {
-      const photo = mark.side==='back' ? '/prototypes/body-scan/images/body-back.png' : '/prototypes/body-scan/images/body-front.png';
+      const photo = mark.figure === 2
+        ? '/prototypes/body-scan/images/fig-Image' + (mark.side === 'back' ? '644' : '643') + '.png'
+        : mark.side==='back' ? '/prototypes/body-scan/images/body-back.png' : '/prototypes/body-scan/images/body-front.png';
       const crop = Number.isFinite(mark.x) && Number.isFinite(mark.y)
-        ? '<figure class="practice-crop"><img alt="标记部位局部" src="'+photo+'" style="--crop-x:'+Math.max(0,Math.min(100,mark.x*100))+'%;--crop-y:'+Math.max(0,Math.min(100,mark.y*100))+'%"><i aria-hidden="true"></i></figure>' : '';
-      return '<section class="practice-mark">'+crop+'<h3>'+esc(mark.location)+'</h3><p>'+esc([...(mark.words || []),mark.description].filter(Boolean).join(' · '))+'</p></section>';
+        ? '<figure class="practice-crop"><img alt="标记部位局部" src="'+photo+'" style="'+(mark.figure === 2 ? 'width:130%;' : '')+'--crop-x:'+Math.max(0,Math.min(100,(mark.imageX ?? mark.x)*100))+'%;--crop-y:'+Math.max(0,Math.min(100,(mark.imageY ?? mark.y)*100))+'%"><i aria-hidden="true"></i></figure>' : '';
+      return '<section class="practice-mark">'+crop+'<h3>'+esc([mark.location,mark.degree].filter(Boolean).join(" · "))+'</h3><p>'+esc([...(mark.words || []),mark.description].filter(Boolean).join(' · '))+'</p></section>';
     }).join('') : item.lines.map(line=>'<p class="practice-note">'+esc(line)+'</p>').join('');
     page(item.name,'',scores+body,practiceRecords);
   }
+  function summary(item){
+    const marks=item.record?.marks;
+    if(!marks?.length || marks[0].figure!==3)return '';
+    const first=marks[0];
+    const crop=Number.isFinite(first.x)?'<span class="scan-crop"><canvas width="356" height="232" data-crop="0"></canvas></span>':'';
+    return '<span class="practice-preview"><span>'+marks.length+' 处身体感受<br>'+esc([first.location,...first.words].join(' · '))+'</span>'+crop+'</span>';
+  }
   const markup = [...groups].map(([day,items])=>'<section class="practice-day"><h2>'+esc(day)+'</h2>'+items.map(item=>
-    '<button class="practice-row" type="button" data-practice-index="'+list.indexOf(item)+'"><span>'+esc(item.name)+'</span><small>'+ (Number.isFinite(item.time)?formatTime.format(item.time):'') +'　›</small></button>').join('')+'</section>').join('');
+    '<button class="practice-row" type="button" data-practice-index="'+list.indexOf(item)+'"><span>'+esc(item.name)+'</span><small>'+ (Number.isFinite(item.time)?formatTime.format(item.time):'') +'　›</small>'+summary(item)+'</button>').join('')+'</section>').join('');
   page('我的记录','',markup || '<p class="short-note">还没有记录</p>',manual);
 
-  document.querySelectorAll('[data-practice-index]').forEach(button=>button.onclick=()=>recordDetail(list[+button.dataset.practiceIndex]));
+  document.querySelectorAll('[data-practice-index]').forEach(button=>{
+    const item=list[+button.dataset.practiceIndex];
+    if(item.record)scanFigure.fill(button,item.record.marks);
+    button.onclick=()=>recordDetail(item);
+  });
 }
 window.onNylosNavigate=(route)=>{if(route==='practice-records')practiceRecords();else if(route==='support')supportMethods();else if(route==='reference')referenceSettings();else if(route==='report')unavailable('成长报告','');else if(route==='coach')unavailable('真人教练支持','');else manual();NylosBridge.report('manual',false)};
 window.onNylosNavigate('@@route@@'||'manual');

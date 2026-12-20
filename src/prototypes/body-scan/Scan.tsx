@@ -25,7 +25,7 @@ export default function Scan({ frame, fromChat }: { frame: HTMLIFrameElement; fr
   useEffect(() => {
     owner.reportScan({ type: 'nylos-feature-state', nav: 'home', immersive: true,
       sky: step === 'practice' ? 'body-breathing' : 'static' })
-    if (step === 'done') owner.reportScan({ type: 'nylos-completed' })
+    if (step === 'done' && result.card) owner.reportScan({ type: 'nylos-completed' })
     function receive(event: MessageEvent) {
       const data = event.data
       if (event.source === owner.parent && data?.type === 'nylos-navigate') {
@@ -43,7 +43,7 @@ export default function Scan({ frame, fromChat }: { frame: HTMLIFrameElement; fr
     }
     owner.addEventListener('message', receive)
     return () => owner.removeEventListener('message', receive)
-  }, [owner, step])
+  }, [owner, step, result.card])
 
   return <>
     {step !== 'record' && step !== 'done' && <header>
@@ -54,12 +54,11 @@ export default function Scan({ frame, fromChat }: { frame: HTMLIFrameElement; fr
       <button id="exit" hidden={step !== 'practice'} onClick={() => setStep('listen-done')}>结束引导</button>
     </header>}
     {step === 'intro' && <Guide voice={voice} setVoice={setVoice} start={() => {
-      listened.current = true
       setStep('practice')
     }} record={() => setStep('record')} />}
-    {step === 'practice' && <Practice voice={voice} owner={owner} end={() => setStep('listen-done')} />}
+    {step === 'practice' && <Practice voice={voice} owner={owner} onListen={() => { listened.current = true }} end={() => setStep('listen-done')} />}
     {step === 'listen-done' && <AfterPractice record={() => setStep('record')} finish={() => {
-      setResult({ card: true })
+      setResult({ card: listened.current })
       setStep('done')
     }} />}
     {step === 'record' && <BodyRecord ref={record} />}

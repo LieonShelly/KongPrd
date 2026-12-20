@@ -1,0 +1,12 @@
+.scan-card {--tone:#e3e2e9;--shade:#29292c;--radius:24px;--copy:14px;--name:17px;position:relative;display:grid;grid-template-columns:42% 58%;align-items:center;width:100%;min-height:145px;background:var(--shade);border-radius:var(--radius);padding:14px;box-sizing:border-box;text-align:left;color:#eee;overflow-wrap:anywhere;font-size:var(--copy)}
+.scan-card[data-degree="轻度"] {--tone:#9df297;--shade:#363f3a99}
+.scan-card[data-degree="中度"] {--tone:#f2ef97;--shade:#423e2c99}
+.scan-card[data-degree="重度"] {--tone:#ce7474;--shade:#3e333599}
+.scan-card .scan-copy {padding:4px 5px;display:grid;gap:4px;align-self:stretch}
+.scan-card .scan-copy b {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff1a;font-weight:400;margin-bottom:10px}
+.scan-copy strong {font-size:var(--name);font-weight:400}
+.scan-copy em {color:var(--tone);font-style:normal}
+.scan-card .scan-crop {position:relative;display:block;overflow:hidden;background:#000;border-radius:var(--radius)}
+.scan-crop canvas {display:block;width:100%;height:auto}
+.scan-crop::after {content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:var(--tone);box-shadow:0 0 12px 6px var(--tone),0 0 32px 13px var(--tone)}
+.scan-card.no-point {grid-template-columns:1fr}

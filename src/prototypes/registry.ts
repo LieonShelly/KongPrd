@@ -13,7 +13,7 @@ export const prototypes: PrototypeMeta[] = [
   {
     slug: "body-scan",
     title: "NYLÖS · 正念身体扫描",
-    summary: "草稿 · 本轮仅评审 Flow，重点看引导、跳过、记录、完成和返回路径。UI 与字幕暂不验收。",
+    summary: "草稿 · 360° 旋转定位、分级记录、全身预览、保存确认及历史回看。",
     updated: "2026-12-20",
     load: () => import("./body-scan"),
   },
