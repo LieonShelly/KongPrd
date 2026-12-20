@@ -191,11 +191,21 @@ fix: 修正文档列表日期排序
 
 一次提交只做一类事：文档改动和原型改动分开提交。
 
-### 6.3 分支与同步
+### 6.3 分支与提交（强制）
 
-- 小改动可直接在当前分支提交并 push。
-- 大改（跨多篇 PRD 或重做原型）先建分支：`feature/prd-checkin-v2`。
-- 提交前先 `git pull --rebase`，避免覆盖同事内容。
+- **只在 `main` 分支工作。** 不新建、不切换分支。禁止 `git checkout -b`、`git switch -c`、`git branch <name>`。
+- 提交与推送只用一条命令：
+
+  ```bash
+  npm run ship -- "docs: 更新每日 Check-in 验收标准" docs/prd/checkin/每日Check-in.md
+  ```
+
+  依次执行：确认在 `main` → `npm run check` → `npm run build` → 只提交传入路径 → `git pull --rebase origin main` → `git push origin main`。
+- 一次提交只传同一类路径：文档与原型分开提交。
+- 禁止 `git push --force`、`git reset --hard`、`git add -A`、`git add .`、`--no-verify`。
+- 仓库里可能有别人未提交的改动：只操作你传入的路径，不暂存、不还原其他文件。
+- 不在 `main`、有冲突、pull/push 被拒：**立即停止**，把命令与报错原文交给产品经理。不改用分支或别的方式绕过。
+- `.githooks/pre-commit` 是第二道闸门，拒绝在非 `main` 分支提交；不要禁用它。
 
 ## 7. 遇到不确定时
 
