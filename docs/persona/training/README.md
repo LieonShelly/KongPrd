@@ -1,6 +1,8 @@
-# Persona 测试题库
+# Persona 测试题库与模块索引
 
 更新于 2026-12-27 · [各版本测试记录](results.md) · [测试方法与评分](../../prd/persona/对话模型部署复测方案.md) · [当前接口与账号](../Persona训练账号使用说明.md)
+
+运行时双入口已拆为独立模块，见 [V1.10 模块目录](../modules/v1.10/README.md)。其中 [承接与共情去模板化控制](../modules/v1.10/shared/06-language-depatterning.md) 负责阻止模型将具体处境压缩成固定情绪标签。本目录的语言规范、评分规范、提取台账和测试题库用于训练与验收，不自动拼入运行时 Persona。
 
 ## 八类索引
 
@@ -10,7 +12,7 @@
 |---|---|---|
 |01 深度对话|[深聊 30 题](blind-coaching-30.json) · 39 轮|首轮评事实、主线、自然度与深度，其余 9 轮查承接。已参与调参，不能再当未见题|
 |02 日常对话|[日常 12 题](casual-12.json) · 16 轮|按数组顺序编号 01–12，末轮主评，另查 4 次纠正或接话|
-|03 语言组织|[L001–L030](language-v1.0/regression-L001-L030.json) · [N01–N08](language-v1.0/blind-N01-N08.json) · [语言规则](language-v1.0/language-rules.md)|30 条人工校准，按 sequence 分组，L006–020 与 L021–030 各连续运行。8 条拟定盲测待确认，不放进候选提示词|
+|03 语言组织|[L001–L030](language-v1.0/regression-L001-L030.json) · [N01–N08](language-v1.0/blind-N01-N08.json) · [语言能力规范](language-v1.0/language-rules.md) · [提取台账](language-v1.0/语言规则提取台账-v1.10.md) · [评分规范](language-v1.0/语言能力评分规范-v1.10.md)|30 条人工校准，按 sequence 分组；语言规范与评分规范不直接替代运行 Prompt，参考回复不注入模型|
 |04 长对话|[读书会](long-dialogue/book-club.json) · 16 轮；[双入口防漂移](long-dialogue/dual-entry.json) · 3 批 × 24 轮|前者核对第 3、9、11、15、16 轮主线；后者每批 A 16 轮、B 8 轮，按 modes 逐轮指定入口。跨场授权单独核对|
 |05 冰山理论|[换班 A/B](iceberg/shift.json) · 各 12 轮|前四轮完全相同，分别检验主动选择与现实交通困难。对照第 6、9、10 轮，最后检查停止分析|
 |06 专业知识|[三组概念辨析](concepts/book-club-checks.json) · 共用读书会|按源题顺序回放，第 5、8、13 轮分别评孤独感、反刍和享乐适应，不能另算三场|

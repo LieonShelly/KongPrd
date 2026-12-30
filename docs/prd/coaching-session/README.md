@@ -9,6 +9,8 @@ tags: 教练会话, 双入口, 增量说明
 
 **2026-12-20 产品已确认**　[《nylös 对话内交互触发与自然收尾规则》](./nylos-dialogue-interaction-and-closure.md) 整合 Q1–Q8，含八项触发、退出与验收。先按本文定位业务，再对照 [Session Flow](./nylos-coaching-session-flow-v1.0.md) 和 [MVP Lite](./nylos-mvp-lite-feedback-takeaway-points-v0.1-20261216.md)。原有完整 Persona 及未调整条款继续保留。实际版本、接口、真机与部署另验。
 
+**2026-12-30 已确认**　[收获卡内容与生成规则](./nylos-takeaway-card.md)是卡片输入、分类、文案和验收的唯一入口；自然收尾文档负责完成会话后的交接，Session Flow 负责生命周期，MVP Lite 负责交付范围、反馈与积分。
+
 原增量日期：2026-12-14
 
 状态：产品阶段确认稿，供研发评估及接入规划；不是已上线功能。  

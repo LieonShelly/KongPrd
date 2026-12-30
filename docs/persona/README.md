@@ -1,10 +1,10 @@
-# Persona 提示词（只读副本）
+# Persona 提示词与模块（产品评审副本）
 
-本目录是 `KongServer` 中运行时 Persona 提示词的**只读副本**，供产品团队阅读、讨论文案时使用。
+本目录保存 `KongServer` 中运行时 Persona 的产品评审材料。V1.10 起，双入口 Persona 按能力拆成独立模块；候选入口文件只保留装配清单，不再复制一份不断膨胀的全量 Prompt。
 
-## 唯一真源
+## 运行时真源与本地模块
 
-真源在后端仓库：`KongServer/app/src/main/resources/persona/`。本目录**不进行编辑**，任何修改都必须回到 KongServer 并走代码评审。
+后端最终真源仍在 `KongServer/app/src/main/resources/persona/`。本目录用于产品拆分、评审和测试准备；技术接入时以 V1.10 模块装配清单为准，并将确认后的模块同步到后端。
 
 | 文件 | 入口 | 加载位置 |
 |---|---|---|
@@ -14,7 +14,13 @@
 | `report-v01.txt` | 「这一段的记录」报告整理者 | `app/src/main/java/com/kongzai/ReportWiringConfig.java` |
 | `chat-digest-v01.txt` | 聊天记录话题归纳（7 天摘要） | 同上 |
 
-## 同步方式
+### V1.10 双入口模块
+
+- [模块目录与装配规则](modules/v1.10/README.md)
+- [聊聊自己装配清单](modules/v1.10/talk-self/manifest.md)
+- [帮我应对一件事装配清单](modules/v1.10/handle-task/manifest.md)
+
+## 历史提示词同步方式
 
 后端提示词更新后，从 workspace 根目录重新复制：
 
@@ -26,7 +32,7 @@ cp KongServer/app/src/main/resources/persona/*.txt KongProduct/docs/persona/
 
 ## 注意
 
-- 这些文件是喂给模型的 system prompt 原文，包含产品语气、边界与输出格式约束；讨论文案改动请标注对应文件与行号。
+- 历史版本文件是喂给模型的 system prompt 原文。V1.10 模块文件分别承担单一职责，讨论文案改动请标注模块文件与行号。
 - 评估脚本与报告在 KongServer（`scripts/evaluate_persona.py`、`scripts/persona-eval-report.md`），不属于本副本范围。
 
 ## nylos 产品评审与训练材料
