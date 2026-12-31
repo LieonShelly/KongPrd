@@ -25,6 +25,13 @@ export const prototypes: PrototypeMeta[] = [
     load: () => import("./body-scan"),
   },
   {
+    slug: 'chat-export',
+    title: '聊天记录导出（内部调试）',
+    summary: '内部构建会话详情「…」→「导出记录」→ JSON + Markdown → 系统分享；含空会话、失败重试与多选导出。',
+    updated: '2026-12-31',
+    load: () => import('./chat-export'),
+  },
+  {
     slug: 'demo',
     title: '示例原型 · 每日 Check-in',
     summary: '展示原型框架的页面结构、卡片、按钮与状态标签用法，新建原型时可复制此目录。',
